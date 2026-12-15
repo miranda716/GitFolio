@@ -1,0 +1,10 @@
+sync-to-github:
+  image:
+    name: alpine/git:latest
+    entrypoint: [""]
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - git push "https://miranda716:${GITHUB_TOKEN}@github.com/miranda716/GitFolio.git" HEAD:refs/heads/test --force
