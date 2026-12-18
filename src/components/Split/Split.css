@@ -1,0 +1,67 @@
+.split {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+}
+
+.panel-izq {
+  flex: 0 0 auto;
+  min-width: 0;
+  overflow: auto;
+}
+
+.panel-der-caja {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+}
+
+.divisor {
+  flex: 0 0 6px;
+  position: relative;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.divisor::before {
+  content: '';
+  position: absolute;
+  inset: 0 2px;
+  background: var(--border);
+}
+
+.divisor:hover::before,
+.divisor:focus-visible::before,
+.arrastrando .divisor::before {
+  background: var(--accent);
+}
+
+.mostrar-derecho {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.mostrar-derecho:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel-izq {
+    transition: flex-basis 0.2s ease;
+  }
+  .arrastrando .panel-izq {
+    transition: none;
+  }
+}
