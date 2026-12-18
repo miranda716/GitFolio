@@ -1,5 +1,6 @@
 import Rail from './components/Rail/Rail.jsx'
 import Split from './components/Split/Split.jsx'
+import Home from './components/Home/Home.jsx'
 import PanelDerecho from './components/Tabs/PanelDerecho.jsx'
 import StatusBar from './components/StatusBar/StatusBar.jsx'
 import { useTheme } from './hooks/useTheme.js'
@@ -14,11 +15,7 @@ export default function App() {
     <div className="app">
       <Rail tema={tema} onTema={alternarTema} />
       <Split
-        izquierda={
-          <p className="provisional">
-            Aquí irán: carita, proyectos, historial de push, tareas y gráficas.
-          </p>
-        }
+        izquierda={<Home />}
         derecha={(controles) => <PanelDerecho {...controles} />}
       />
       <StatusBar ruta={RUTA_EJEMPLO} />
