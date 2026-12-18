@@ -2,6 +2,8 @@
   "name": "gitfolio",
   "compatibility_date": "2026-12-15",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
 }

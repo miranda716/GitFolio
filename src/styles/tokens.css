@@ -1,0 +1,33 @@
+/* Paleta A (oscuro): ámbar sobre negro. Es el tema por defecto. */
+:root {
+  --bg: #0c0e12;
+  --surface: #12161c;
+  --border: #252c38;
+  --text: #d8dde6;
+  --muted: #7c8594;
+  --accent: #e3a82f;
+  --main: #a78bfa;
+  --test: #4ade80;
+  --warn: #fb923c;
+  --error: #f87171;
+
+  --rail-w: 52px;
+  --status-h: 28px;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+/* Tema claro PROVISIONAL: misma lógica de colores, por revisar. */
+:root[data-tema='claro'] {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --border: #d3d9e2;
+  --text: #1c2330;
+  --muted: #5d6678;
+  --accent: #a8680a;
+  --main: #6d4fd6;
+  --test: #15803d;
+  --warn: #c2410c;
+  --error: #dc2626;
+  color-scheme: light;
+}

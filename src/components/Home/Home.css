@@ -1,0 +1,38 @@
+.perfil {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  /* el espacio de arriba deja ver el globo de diálogo de la carita */
+  padding: 52px 20px 8px;
+}
+
+.perfil-datos {
+  min-width: 0;
+}
+
+.perfil-nombre {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.perfil-linea {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+}
+
+.bandera {
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.perfil-hora {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

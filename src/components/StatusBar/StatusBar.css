@@ -1,0 +1,53 @@
+.estado {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.estado-izq,
+.estado-der {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Centro: ocupa el espacio entre "sincronizado" y "cuentas" */
+.estado-centro {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--test);
+}
+
+.actualizar {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.actualizar:hover {
+  color: var(--text);
+}
