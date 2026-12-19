@@ -33,3 +33,42 @@ export function claveDia(fecha) {
   const d = String(fecha.getDate()).padStart(2, '0')
   return `${y}-${m}-${d}`
 }
+
+// "hace 35 minutos", "hace 1 hora", "hace 6 horas"; pasadas 24 h, la fecha ("17 dic")
+export function haceTexto(fecha, ahora = Date.now()) {
+  const ms = ahora - new Date(fecha).getTime()
+  if (ms < MIN) return 'hace un momento'
+  if (ms < H) {
+    const m = Math.floor(ms / MIN)
+    return m === 1 ? 'hace 1 minuto' : `hace ${m} minutos`
+  }
+  if (ms < D) {
+    const h = Math.floor(ms / H)
+    return h === 1 ? 'hace 1 hora' : `hace ${h} horas`
+  }
+  return fechaCorta(fecha, ahora)
+}
+
+// "17 dic" (con el año si no es el actual: "17 dic 2025")
+export function fechaCorta(fecha, ahora = Date.now()) {
+  const f = new Date(fecha)
+  const otroAnio = f.getFullYear() !== new Date(ahora).getFullYear()
+  return f.toLocaleDateString('es-CO', {
+    day: 'numeric',
+    month: 'short',
+    ...(otroAnio ? { year: 'numeric' } : {}),
+  })
+}
+
+// "viernes, 18 de diciembre de 2026, 10:42" (para el tooltip)
+export function fechaCompleta(fecha) {
+  return new Date(fecha).toLocaleString('es-CO', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  })
+}

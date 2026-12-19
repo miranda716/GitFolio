@@ -211,18 +211,40 @@
 }
 
 /* ---------- historial de push ---------- */
+/* el título va sobre la línea del borde, como una etiqueta */
+.seccion-borde {
+  margin-top: 38px;
+}
+
 .lista-push {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px; /* filas separadas por espacio, sin líneas */
-  padding: 8px;
+  padding: 14px 8px 8px;
   border: 1px solid var(--border);
   border-radius: 18px;
-  background: var(--surface);
+}
+
+.titulo-borde {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 8px;
+  background: var(--bg); /* corta la línea del borde detrás del texto */
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.3;
 }
 
 /* cada fila es una burbuja que se ilumina al pasar el cursor */
 .fila-push {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px 12px;
   border-radius: 12px;
 }
@@ -236,22 +258,29 @@
   }
 }
 
-.push-arriba,
-.push-abajo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+/* foto del autor (o su inicial si no hay foto) */
+.avatar-autor {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.avatar-autor.inicial {
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
-.push-abajo {
-  justify-content: flex-start;
-  margin-top: 4px;
-  color: var(--muted);
+.push-centro {
+  flex: 1;
+  min-width: 0;
 }
 
 .push-titulo {
-  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -261,11 +290,31 @@
   color: var(--muted);
 }
 
-.push-derecha {
+.push-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px 8px;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* icono: push (pull request) en verde como test; merge en morado como main */
+.push-icono {
+  display: inline-flex;
   flex: none;
+}
+.push-icono.push { color: var(--test); }
+.push-icono.merge { color: var(--main); }
+
+.push-der {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -274,6 +323,22 @@
 }
 .check.fallo {
   color: var(--error);
+}
+
+/* al pasar el cursor por un cambio o una tarea, solo las letras del nombre
+   del proyecto toman su color (azul GitFolio, rojo Portafolio) */
+.fila-push:hover .nombre-proyecto.azul,
+.tarea:hover .nombre-proyecto.azul {
+  color: var(--azul);
+}
+.fila-push:hover .nombre-proyecto.rojo,
+.tarea:hover .nombre-proyecto.rojo {
+  color: var(--rojo);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nombre-proyecto {
+    transition: color 0.15s;
+  }
 }
 
 /* ---------- tareas ---------- */

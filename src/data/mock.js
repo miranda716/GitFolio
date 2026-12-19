@@ -41,6 +41,7 @@ export const PUSHES = [
   {
     id: 'p1',
     proyectoId: 'gitfolio',
+    accion: 'push',
     rama: 'test',
     cuenta: 'cmirandagarces33',
     titulo: 'Edit wrangler.jsonc',
@@ -51,6 +52,7 @@ export const PUSHES = [
   {
     id: 'p2',
     proyectoId: 'gitfolio',
+    accion: 'push',
     rama: 'test',
     cuenta: 'miranda716',
     titulo: 'Layout con divisor arrastrable',
@@ -61,22 +63,35 @@ export const PUSHES = [
   {
     id: 'p3',
     proyectoId: 'gitfolio',
+    accion: 'merge',
     rama: 'main',
     cuenta: 'miranda716',
-    titulo: 'Edit cmirandagarces33',
+    titulo: 'Primera versión de GitFolio con React y Vite',
     masCommits: 0,
-    fecha: hace(1 * D),
+    fecha: hace(1 * D + 1 * H),
     check: 'ok',
   },
   {
     id: 'p4',
     proyectoId: 'portafolio',
+    accion: 'push',
     rama: 'test',
     cuenta: 'cmirandagarces33',
     titulo: 'Agrega el buscador',
     masCommits: 0,
     fecha: hace(1 * D + 2 * H),
     check: 'fallo',
+  },
+  {
+    id: 'p5',
+    proyectoId: 'gitfolio',
+    accion: 'push',
+    rama: 'main',
+    cuenta: 'miranda716',
+    titulo: 'Edit cmirandagarces33',
+    masCommits: 0,
+    fecha: hace(3 * D),
+    check: 'ok',
   },
 ]
 

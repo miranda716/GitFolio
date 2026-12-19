@@ -2,7 +2,7 @@ import Pildora from './Pildora.jsx'
 import { colorContador, diasSinActualizar, etiquetaDias } from '../../lib/tiempo.js'
 
 export default function Tareas({ tareas, proyectos, onAlternar }) {
-  const nombre = (id) => proyectos.find((p) => p.id === id)?.nombre ?? id
+  const proyecto = (id) => proyectos.find((p) => p.id === id)
   // de la más nueva a la más vieja
   const ordenadas = [...tareas].sort((a, b) => new Date(b.creada) - new Date(a.creada))
 
@@ -28,7 +28,9 @@ export default function Tareas({ tareas, proyectos, onAlternar }) {
                   onChange={() => onAlternar(t.id)}
                 />
                 <span className="tarea-texto">{t.texto}</span>
-                <span className="tarea-proyecto">{nombre(t.proyectoId)}</span>
+                <span className={'tarea-proyecto nombre-proyecto ' + proyecto(t.proyectoId)?.color}>
+                  {proyecto(t.proyectoId)?.nombre}
+                </span>
               </label>
               {!hecha && <Pildora color={colorContador(dias)}>{etiquetaDias(dias)}</Pildora>}
             </li>
