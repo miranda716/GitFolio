@@ -16,7 +16,7 @@ export default function Proyectos({ proyectos, abiertos, onAlternar }) {
           const abierto = abiertos.includes(p.id)
           return (
             <div
-              className={`tarjeta-proyecto ${p.color}`}
+              className={`tarjeta-proyecto ${p.color}${abierto ? ' abierto' : ''}`}
               key={p.id}
               role="button"
               tabIndex={0}
