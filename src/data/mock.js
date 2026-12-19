@@ -10,7 +10,7 @@ export const PROYECTOS = [
   {
     id: 'gitfolio',
     nombre: 'GitFolio',
-    color: 'azul', // contorno al pasar el cursor
+    color: 'azul', // color fijo del contorno y del fondo de la tarjeta
     etiquetas: ['personal', 'web'],
     lenguajes: ['JS', 'HTML'],
     cuentas: [2],
