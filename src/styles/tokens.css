@@ -14,6 +14,19 @@
   --rail-w: 52px;
   --status-h: 28px;
   --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  /* Gráficas de contribuciones: GitHub en verde, GitLab en naranja
+     (los naranjas salen de la imagen de referencia) */
+  --verde-0: #28272d;
+  --verde-1: #0e4429;
+  --verde-2: #006d32;
+  --verde-3: #26a641;
+  --verde-4: #39d353;
+  --naranja-0: #28272d;
+  --naranja-1: #7d2d0e;
+  --naranja-2: #b34013;
+  --naranja-3: #e95f21;
+  --naranja-4: #f7b951;
   color-scheme: dark;
 }
 
@@ -29,5 +42,16 @@
   --test: #15803d;
   --warn: #c2410c;
   --error: #dc2626;
+
+  --verde-0: #e3e7ed;
+  --verde-1: #9be9a8;
+  --verde-2: #40c463;
+  --verde-3: #30a14e;
+  --verde-4: #216e39;
+  --naranja-0: #e3e7ed;
+  --naranja-1: #ffd9b0;
+  --naranja-2: #f7b951;
+  --naranja-3: #e95f21;
+  --naranja-4: #b34013;
   color-scheme: light;
 }
