@@ -98,23 +98,35 @@
   flex-direction: column;
   gap: 6px;
   padding: 12px 18px;
-  border: 1px solid var(--c);
+  border: 1px solid var(--border);
   border-radius: 18px;
-  /* mismo color del contorno, pero translúcido (como las píldoras main/test) */
-  background: color-mix(in srgb, var(--c) 12%, transparent);
-  color: var(--text); /* blanco en oscuro, negro en claro */
+  background: transparent;
+  color: var(--muted); /* cerrado: tarjeta apagada */
   cursor: pointer;
 }
 .tarjeta-proyecto.azul { --c: var(--azul); }   /* GitFolio */
 .tarjeta-proyecto.rojo { --c: var(--rojo); }   /* Portafolio */
 
+/* Al pasar el cursor se enciende (vista previa); al activarla queda fija */
 .tarjeta-proyecto:hover,
-.tarjeta-proyecto:focus-visible {
-  background: color-mix(in srgb, var(--c) 20%, transparent);
+.tarjeta-proyecto:focus-visible,
+.tarjeta-proyecto.abierto {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--text); /* blanco en oscuro, negro en claro */
   outline: none;
+}
+.tarjeta-proyecto.abierto:hover {
+  background: color-mix(in srgb, var(--c) 20%, transparent);
 }
 .tarjeta-proyecto:focus-visible {
   box-shadow: 0 0 0 2px var(--c);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tarjeta-proyecto {
+    transition: border-color 0.15s, background-color 0.15s, color 0.15s;
+  }
 }
 
 .tarjeta-fila {
@@ -132,7 +144,6 @@
 
 .tarjeta-meta {
   min-width: 0;
-  color: var(--text);
 }
 
 .tarjeta-herramientas {
@@ -147,34 +158,40 @@
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  border: 1px solid var(--border);
   border-radius: 50%;
-  color: var(--text);
   font-size: 10px;
 }
+.tarjeta-proyecto:hover .icono-herr,
+.tarjeta-proyecto:focus-visible .icono-herr,
+.tarjeta-proyecto.abierto .icono-herr {
+  border-color: color-mix(in srgb, var(--c) 55%, transparent);
+}
 
-/* burbuja de estado: "activo" (azul, con puntos animados) o "cerrado" (rojo) */
+/* estado: "cerrado" es texto gris; "activo" es una burbuja neutra con
+   puntos animados del color de la tarjeta */
 .estado-proyecto {
-  --c: var(--rojo);
   display: inline-flex;
   align-items: center;
   gap: 7px;
   flex: none;
   padding: 0 10px;
-  border: 1px solid var(--c);
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--muted);
   font-size: 12px;
   line-height: 20px;
 }
 .estado-proyecto.activo {
-  --c: var(--azul);
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 35%, transparent);
+  background: color-mix(in srgb, var(--text) 8%, transparent);
 }
 
 .puntos {
   display: inline-flex;
   gap: 3px;
+  color: var(--c);
 }
 .puntos i {
   width: 4px;
