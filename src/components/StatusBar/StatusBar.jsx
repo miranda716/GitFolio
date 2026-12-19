@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CUENTAS } from '../../data/cuentas.js'
 import './StatusBar.css'
 
 function horaActual() {
@@ -32,7 +33,7 @@ export default function StatusBar({ ruta }) {
         {ruta}
       </div>
       <div className="estado-der">
-        <span>cuenta 1 · cuenta 2</span>
+        <span>{CUENTAS[1]} · {CUENTAS[2]}</span>
         <span>{hora}</span>
       </div>
     </footer>
