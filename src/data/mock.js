@@ -10,6 +10,7 @@ export const PROYECTOS = [
   {
     id: 'gitfolio',
     nombre: 'GitFolio',
+    color: 'azul', // contorno al pasar el cursor
     etiquetas: ['personal', 'web'],
     lenguajes: ['JS', 'HTML'],
     cuentas: [2],
@@ -24,6 +25,7 @@ export const PROYECTOS = [
   {
     id: 'portafolio',
     nombre: 'Portafolio',
+    color: 'rojo',
     etiquetas: ['personal', 'web'],
     lenguajes: ['HTML', 'CSS', 'JS'],
     cuentas: [1],

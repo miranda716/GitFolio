@@ -10,6 +10,8 @@
   --test: #4ade80;
   --warn: #fb923c;
   --error: #f87171;
+  --azul: #60a5fa;
+  --rojo: #f87171;
 
   --rail-w: 52px;
   --status-h: 28px;
@@ -42,6 +44,8 @@
   --test: #15803d;
   --warn: #c2410c;
   --error: #dc2626;
+  --azul: #2563eb;
+  --rojo: #dc2626;
 
   --verde-0: #e3e7ed;
   --verde-1: #9be9a8;
