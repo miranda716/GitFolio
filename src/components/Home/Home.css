@@ -212,17 +212,28 @@
 
 /* ---------- historial de push ---------- */
 .lista-push {
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* filas separadas por espacio, sin líneas */
+  padding: 8px;
   border: 1px solid var(--border);
   border-radius: 18px;
   background: var(--surface);
-  overflow: hidden;
 }
 
+/* cada fila es una burbuja que se ilumina al pasar el cursor */
 .fila-push {
-  padding: 12px 18px;
+  padding: 10px 12px;
+  border-radius: 12px;
 }
-.fila-push + .fila-push {
-  border-top: 1px solid var(--border);
+.fila-push:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fila-push {
+    transition: background-color 0.15s;
+  }
 }
 
 .push-arriba,
