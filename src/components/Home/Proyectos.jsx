@@ -1,5 +1,6 @@
-import { CODIGOS, tituloHerramienta as titulo } from '../../lib/herramientas.js'
+import { tituloHerramienta as titulo } from '../../lib/herramientas.js'
 import { haceTexto } from '../../lib/tiempo.js'
+import IconoHerramienta from './IconoHerramienta.jsx'
 
 // Último push de un proyecto (el más reciente), o null si no tiene
 function ultimoPush(pushes, id) {
@@ -55,25 +56,13 @@ export default function Proyectos({ proyectos, pushes, tareas, abiertos, onAbrir
               </div>
               <div className="tarjeta-fila">
                 <span className="tarjeta-meta">
-                  {push && (
-                    <>
-                      {haceTexto(push.fecha)}{' '}
-                      <span
-                        className={push.check === 'ok' ? 'check ok' : 'check fallo'}
-                        role="img"
-                        aria-label={push.check === 'ok' ? 'check correcto' : 'check con error'}
-                      >
-                        {push.check === 'ok' ? '✓' : '✗'}
-                      </span>{' '}
-                      ·{' '}
-                    </>
-                  )}
+                  {push && <>{haceTexto(push.fecha)} · </>}
                   {pendientes} {pendientes === 1 ? 'tarea' : 'tareas'}
                 </span>
                 <span className="tarjeta-herramientas">
                   {p.herramientas.map((h, i) => (
                     <span className="icono-herr" key={i} title={titulo(h)}>
-                      {CODIGOS[h.tipo]}
+                      <IconoHerramienta tipo={h.tipo} />
                     </span>
                   ))}
                 </span>
