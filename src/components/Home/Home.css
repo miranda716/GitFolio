@@ -142,15 +142,12 @@
   font-weight: 500;
 }
 
-.tarjeta-meta {
-  min-width: 0;
-}
-
 .tarjeta-herramientas {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
+  margin-left: auto;
 }
 
 .icono-herr {

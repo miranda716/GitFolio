@@ -40,7 +40,6 @@ export default function Proyectos({ proyectos, abiertos, onAbrir }) {
                 </span>
               </div>
               <div className="tarjeta-fila">
-                <span className="tarjeta-meta">{[...p.etiquetas, ...p.lenguajes].join(' · ')}</span>
                 <span className="tarjeta-herramientas">
                   {p.herramientas.map((h, i) => (
                     <span className="icono-herr" key={i} title={titulo(h)}>
