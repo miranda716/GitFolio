@@ -16,12 +16,23 @@
   border-bottom: 1px solid var(--border);
 }
 
-.pestanas {
+.pestanas-zona {
   flex: 1;
   min-width: 0;
   display: flex;
+}
+
+/* estilo B: todas las pestañas dentro de una pista */
+.pestanas {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -65,14 +76,15 @@
   margin: 0;
 }
 
-/* ---------- pestañas ---------- */
+/* ---------- pestañas (estilo B) ---------- */
 .pestana {
   --c: var(--azul);
+  position: relative;
   flex: none;
   display: flex;
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid transparent;
+  border-radius: 9px;
   color: var(--muted);
 }
 .pestana.azul { --c: var(--azul); }   /* GitFolio */
@@ -80,29 +92,28 @@
 
 .pestana:hover {
   color: var(--text);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
 }
+/* la activa se levanta dentro de la pista */
 .pestana.activa {
-  border-color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
   color: var(--text);
+  background: color-mix(in srgb, var(--text) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--text) 18%, var(--border));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
 }
 
 .pestana-boton {
   display: flex;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 14px;
+  height: 30px;
+  padding: 0 4px 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 9px;
   background: transparent;
   color: inherit;
   cursor: pointer;
   white-space: nowrap;
-}
-/* con la ✕ al lado, el botón no necesita su margen derecho */
-.pestana.activa .pestana-boton {
-  padding-right: 6px;
 }
 
 .pestana-icono {
@@ -110,30 +121,81 @@
   height: 8px;
   border-radius: 50%;
   background: var(--c);
-  opacity: 0.55;
-}
-.pestana.activa .pestana-icono,
-.pestana:hover .pestana-icono {
-  opacity: 1;
 }
 
+/* la X se ve siempre, también en las pestañas que no están activas */
 .pestana-cerrar {
-  width: 22px;
-  height: 22px;
-  margin-right: 6px;
-  display: grid;
-  place-items: center;
+  position: relative;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  padding: 0;
   border: 0;
   border-radius: 50%;
   background: transparent;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1;
   cursor: pointer;
+}
+.pestana-cerrar::before,
+.pestana-cerrar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 9px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.pestana-cerrar::before { transform: rotate(45deg); }
+.pestana-cerrar::after { transform: rotate(-45deg); }
+.pestana.activa .pestana-cerrar {
+  color: var(--text);
 }
 .pestana-cerrar:hover {
   color: var(--text);
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+/* arrastrar para reordenar */
+.pestana.arrastrada {
+  opacity: 0.45;
+}
+.pestana.sobre-izq {
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+.pestana.sobre-der {
+  box-shadow: inset -2px 0 0 var(--accent);
+}
+
+/* selector de vista 1x1 / 1x2 (sin función por ahora) */
+.vista {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.vista-b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.vista-b.on {
   background: color-mix(in srgb, var(--text) 12%, transparent);
+  color: var(--text);
+}
+.vista-b[aria-disabled='true'] {
+  cursor: default;
+  opacity: 0.6;
 }
 
 /* contenido de la pestaña: se desplaza por dentro del panel */
