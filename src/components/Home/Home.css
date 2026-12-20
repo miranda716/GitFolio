@@ -131,9 +131,16 @@
 
 .tarjeta-fila {
   display: flex;
+  flex-wrap: wrap; /* si no caben, las burbujas pasan a la línea de abajo */
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
+}
+
+/* último push y tareas pendientes */
+.tarjeta-meta {
+  min-width: 0;
+  font-size: 12px;
 }
 
 .tarjeta-nombre {
