@@ -348,17 +348,20 @@
   padding: 20px 14px 12px;
   border: 1px solid var(--border);
   border-radius: 18px;
+  container-type: inline-size; /* en un panel angosto la gráfica pasa abajo */
 }
 
+/* lista y paginador a la izquierda; la gráfica a la derecha, estirada
+   hasta el pie del panel */
 .tareas-cuerpo {
-  display: flex;
-  flex-wrap: wrap; /* en un panel angosto la gráfica pasa abajo */
-  align-items: flex-start;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(var(--fila) * 3);
+  column-gap: 14px;
 }
 
 .lista-tareas {
-  flex: 1 1 260px;
+  grid-column: 1;
+  grid-row: 1;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -382,17 +385,13 @@
   to { opacity: 1; transform: none; }
 }
 
-/* paginador: siempre abajo, dentro de un cuadro */
+/* paginador: ‹ puntos ›, siempre en el mismo lugar bajo la lista */
 .carrusel-barra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  grid-column: 1;
+  grid-row: 2;
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 12px;
 }
 
 .carrusel-caja {
@@ -418,20 +417,23 @@
   background: color-mix(in srgb, var(--text) 6%, transparent);
 }
 
+/* texto solo para lectores de pantalla */
 .carrusel-cuenta {
-  display: grid;
-  place-items: center;
-  min-width: 76px; /* el cuadro no cambia de ancho entre páginas */
-  padding: 0 10px;
-  border-left: 1px solid var(--border);
-  border-right: 1px solid var(--border);
-  font-variant-numeric: tabular-nums;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .carrusel-puntos {
   display: flex;
   align-items: center;
   gap: 6px;
+  padding: 0 12px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
 }
 .punto-pag {
   width: 8px;
@@ -525,21 +527,32 @@
   background: var(--border);
 }
 
-/* gráfica de dona: caja cuadrada del alto de las 3 filas */
+/* gráfica de dona: columna derecha, del primer renglón hasta el pie del panel */
 .tareas-grafica {
   box-sizing: border-box;
-  flex: 0 0 calc(var(--fila) * 3);
-  width: calc(var(--fila) * 3);
-  height: calc(var(--fila) * 3);
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: calc(var(--fila) * 3);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin: 0 auto;
   padding: 8px 12px;
   border: 1px solid var(--border);
   border-radius: 18px;
+}
+
+/* panel angosto: la gráfica pasa debajo de la lista */
+@container (max-width: 440px) {
+  .tareas-cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 14px;
+  }
+  .tareas-grafica {
+    grid-column: 1;
+    grid-row: 3;
+  }
 }
 
 .dona {

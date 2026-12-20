@@ -124,46 +124,46 @@ export default function Tareas({ tareas, proyectos }) {
                 })}
               </ul>
 
+              {paginas > 1 && (
+                <div className="carrusel-barra">
+                  <div className="carrusel-caja">
+                    <button
+                      type="button"
+                      className="carrusel-btn"
+                      onClick={anterior}
+                      aria-label="Tareas anteriores"
+                    >
+                      <Flecha lado="izq" />
+                    </button>
+                    <div className="carrusel-puntos">
+                      {Array.from({ length: paginas }, (_, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          className={'punto-pag' + (i === actual ? ' activo' : '')}
+                          onClick={() => irA(i)}
+                          aria-label={`Ir a la página ${i + 1} de ${paginas}`}
+                          aria-current={i === actual}
+                        />
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="carrusel-btn"
+                      onClick={siguiente}
+                      aria-label="Tareas siguientes"
+                    >
+                      <Flecha lado="der" />
+                    </button>
+                  </div>
+                  <span className="carrusel-cuenta" aria-live="polite">
+                    Tareas {inicio === fin ? inicio : `${inicio}–${fin}`} de {pendientes.length}
+                  </span>
+                </div>
+              )}
+
               <GraficaTareas tareas={pendientes} proyectos={proyectos} />
             </div>
-
-            {paginas > 1 && (
-              <div className="carrusel-barra">
-                <div className="carrusel-caja">
-                  <button
-                    type="button"
-                    className="carrusel-btn"
-                    onClick={anterior}
-                    aria-label="Tareas anteriores"
-                  >
-                    <Flecha lado="izq" />
-                  </button>
-                  <span className="carrusel-cuenta" aria-live="polite">
-                    {inicio === fin ? inicio : `${inicio}–${fin}`} de {pendientes.length}
-                  </span>
-                  <button
-                    type="button"
-                    className="carrusel-btn"
-                    onClick={siguiente}
-                    aria-label="Tareas siguientes"
-                  >
-                    <Flecha lado="der" />
-                  </button>
-                </div>
-                <div className="carrusel-puntos">
-                  {Array.from({ length: paginas }, (_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      className={'punto-pag' + (i === actual ? ' activo' : '')}
-                      onClick={() => irA(i)}
-                      aria-label={`Ir a la página ${i + 1} de ${paginas}`}
-                      aria-current={i === actual}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
           </>
         )}
       </div>
