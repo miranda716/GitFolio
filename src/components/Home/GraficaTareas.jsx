@@ -64,7 +64,7 @@ export default function GraficaTareas({ tareas, proyectos }) {
       <ul className="dona-leyenda">
         {partes.map((p) => (
           <li key={p.id}>
-            <span className="dona-punto" style={{ background: p.color }} />
+            <span className="dona-barra" style={{ background: p.color }} />
             <span className="dona-nombre">{p.nombre}</span>
             <span className="dona-cuenta">
               {p.n} · {p.pct}%
