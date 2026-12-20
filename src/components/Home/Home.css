@@ -325,14 +325,12 @@
   color: var(--error);
 }
 
-/* al pasar el cursor por un cambio o una tarea, solo las letras del nombre
+/* al pasar el cursor por un cambio, solo las letras del nombre
    del proyecto toman su color (azul GitFolio, rojo Portafolio) */
-.fila-push:hover .nombre-proyecto.azul,
-.tarea-card:hover .nombre-proyecto.azul {
+.fila-push:hover .nombre-proyecto.azul {
   color: var(--azul);
 }
-.fila-push:hover .nombre-proyecto.rojo,
-.tarea-card:hover .nombre-proyecto.rojo {
+.fila-push:hover .nombre-proyecto.rojo {
   color: var(--rojo);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -342,30 +340,33 @@
 }
 
 /* ---------- tareas pendientes ---------- */
-.tareas-layout {
+/* un solo panel con el título sobre el borde. La altura de 3 filas
+   (--fila) es también el lado de la caja cuadrada de la gráfica */
+.tareas-panel {
+  --fila: 62px;
+  position: relative;
+  padding: 20px 14px 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.tareas-cuerpo {
   display: flex;
   flex-wrap: wrap; /* en un panel angosto la gráfica pasa abajo */
   align-items: flex-start;
-  gap: 16px;
-}
-
-/* carrusel: muestra 3 tarjetas por página para no estirar el panel */
-.tareas-carrusel {
-  flex: 1 1 280px;
-  min-width: 0;
+  gap: 14px;
 }
 
 .lista-tareas {
+  flex: 1 1 260px;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
-/* altura de 3 tarjetas, para que la última página no salte */
+/* altura de 3 filas, para que la última página no salte */
 .lista-tareas.paginado {
-  min-height: 236px;
+  min-height: calc(var(--fila) * 3);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -381,36 +382,50 @@
   to { opacity: 1; transform: none; }
 }
 
+/* paginador: siempre abajo, dentro de un cuadro */
 .carrusel-barra {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 12px;
 }
 
-.carrusel-nav {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+.carrusel-caja {
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .carrusel-btn {
-  width: 26px;
-  height: 26px;
+  width: 30px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  border: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
 }
 .carrusel-btn:hover {
   color: var(--text);
-  border-color: var(--accent);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.carrusel-cuenta {
+  display: grid;
+  place-items: center;
+  min-width: 76px; /* el cuadro no cambia de ancho entre páginas */
+  padding: 0 10px;
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
 }
 
 .carrusel-puntos {
