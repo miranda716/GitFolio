@@ -328,11 +328,11 @@
 /* al pasar el cursor por un cambio o una tarea, solo las letras del nombre
    del proyecto toman su color (azul GitFolio, rojo Portafolio) */
 .fila-push:hover .nombre-proyecto.azul,
-.tarea:hover .nombre-proyecto.azul {
+.tarea-card:hover .nombre-proyecto.azul {
   color: var(--azul);
 }
 .fila-push:hover .nombre-proyecto.rojo,
-.tarea:hover .nombre-proyecto.rojo {
+.tarea-card:hover .nombre-proyecto.rojo {
   color: var(--rojo);
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -341,7 +341,20 @@
   }
 }
 
-/* ---------- tareas ---------- */
+/* ---------- tareas pendientes ---------- */
+.tareas-layout {
+  display: flex;
+  flex-wrap: wrap; /* en un panel angosto la gráfica pasa abajo */
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* carrusel: muestra 3 tarjetas por página para no estirar el panel */
+.tareas-carrusel {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
 .lista-tareas {
   margin: 0;
   padding: 0;
@@ -350,61 +363,227 @@
   flex-direction: column;
   gap: 10px;
 }
+/* altura de 3 tarjetas, para que la última página no salte */
+.lista-tareas.paginado {
+  min-height: 236px;
+}
 
-.tarea {
+@media (prefers-reduced-motion: no-preference) {
+  .lista-tareas.sig { animation: pagina-sig 0.22s ease-out; }
+  .lista-tareas.ant { animation: pagina-ant 0.22s ease-out; }
+}
+@keyframes pagina-sig {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pagina-ant {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.carrusel-barra {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.tarea-izq {
+.carrusel-nav {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-width: 0;
-  cursor: pointer;
+  gap: 8px;
 }
 
-.casilla {
-  appearance: none;
-  flex: none;
-  width: 18px;
-  height: 18px;
-  margin: 0;
+.carrusel-btn {
+  width: 26px;
+  height: 26px;
   display: grid;
   place-items: center;
-  border: 1.5px solid var(--muted);
-  border-radius: 5px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
   background: transparent;
+  color: var(--muted);
   cursor: pointer;
 }
-.casilla:checked {
+.carrusel-btn:hover {
+  color: var(--text);
   border-color: var(--accent);
-  background: var(--accent);
-}
-.casilla:checked::after {
-  content: '✓';
-  color: var(--bg);
-  font-size: 12px;
-  line-height: 1;
 }
 
-.tarea-texto {
+.carrusel-puntos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.punto-pag {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--text) 25%, transparent);
+  cursor: pointer;
+}
+.punto-pag:hover {
+  background: color-mix(in srgb, var(--text) 50%, transparent);
+}
+.punto-pag.activo {
+  background: var(--accent);
+}
+
+.sin-tareas {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tarea-card {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+.tarea-card:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tarea-card {
+    transition: background-color 0.15s;
+  }
+}
+
+.tarea-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* el icono lleva el color del proyecto (igual que la gráfica) */
+.tarea-icono {
+  display: inline-flex;
+  flex: none;
+  color: var(--muted);
+}
+.tarea-icono.azul { color: var(--azul); }
+.tarea-icono.rojo { color: var(--rojo); }
+
+.tarea-titulo {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.tarea-pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tarea-proyecto {
+  white-space: nowrap;
+}
+
+.tarea-datos {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tarea-dato {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.tarea-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border);
+}
+
+/* gráfica de dona */
+.tareas-grafica {
+  flex: 0 0 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.dona {
+  width: 150px;
+  height: 150px;
+}
+
+.anillo-fondo,
+.anillo-seg {
+  fill: none;
+  stroke-width: 12;
+}
+.anillo-fondo {
+  stroke: color-mix(in srgb, var(--text) 10%, transparent);
+}
+.anillo-seg:hover {
+  stroke-width: 15;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anillo-seg {
+    transition: stroke-width 0.15s;
+  }
+}
+
+.dona-total {
+  fill: var(--text);
+  font-size: 30px;
+  font-weight: 500;
+  dominant-baseline: central;
+}
+.dona-etiqueta {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.dona-leyenda {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.dona-leyenda li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dona-punto {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dona-nombre {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-
-.tarea-proyecto {
+.dona-cuenta {
   color: var(--muted);
-  font-size: 12px;
   white-space: nowrap;
-}
-
-.tarea.hecha .tarea-texto {
-  color: var(--muted);
-  text-decoration: line-through;
 }
 
 /* ---------- gráficas de contribuciones ---------- */

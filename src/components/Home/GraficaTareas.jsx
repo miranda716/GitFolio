@@ -1,0 +1,77 @@
+// Dona de tareas pendientes: un color por proyecto, el total en el centro.
+const COLORES = { azul: 'var(--azul)', rojo: 'var(--rojo)' }
+const R = 46
+const C = 2 * Math.PI * R // largo de la circunferencia
+const HUECO = 3 // separación entre segmentos
+
+export default function GraficaTareas({ tareas, proyectos }) {
+  const total = tareas.length
+
+  let acumulado = 0
+  const partes = proyectos
+    .map((p) => ({
+      id: p.id,
+      nombre: p.nombre,
+      color: COLORES[p.color] ?? 'var(--muted)',
+      n: tareas.filter((t) => t.proyectoId === p.id).length,
+    }))
+    .filter((p) => p.n > 0)
+    .map((p) => {
+      const largo = (p.n / total) * C
+      const parte = { ...p, largo, inicio: acumulado, pct: Math.round((p.n / total) * 100) }
+      acumulado += largo
+      return parte
+    })
+
+  const descripcion = partes.map((p) => `${p.nombre} ${p.n}`).join(', ')
+
+  return (
+    <aside className="tareas-grafica">
+      <svg
+        className="dona"
+        viewBox="0 0 120 120"
+        role="img"
+        aria-label={`Tareas pendientes por proyecto: ${descripcion}. Total ${total}.`}
+      >
+        <circle className="anillo-fondo" cx="60" cy="60" r={R} />
+        {partes.map((p) => {
+          const hueco = partes.length > 1 ? HUECO : 0
+          const dash = Math.max(p.largo - hueco, 0.1)
+          return (
+            <circle
+              key={p.id}
+              className="anillo-seg"
+              cx="60"
+              cy="60"
+              r={R}
+              stroke={p.color}
+              strokeDasharray={`${dash} ${C - dash}`}
+              strokeDashoffset={-(p.inicio + hueco / 2)}
+              transform="rotate(-90 60 60)"
+            >
+              <title>{`${p.nombre}: ${p.n} (${p.pct}%)`}</title>
+            </circle>
+          )
+        })}
+        <text className="dona-total" x="60" y="56" textAnchor="middle">
+          {total}
+        </text>
+        <text className="dona-etiqueta" x="60" y="76" textAnchor="middle">
+          Total
+        </text>
+      </svg>
+
+      <ul className="dona-leyenda">
+        {partes.map((p) => (
+          <li key={p.id}>
+            <span className="dona-punto" style={{ background: p.color }} />
+            <span className="dona-nombre">{p.nombre}</span>
+            <span className="dona-cuenta">
+              {p.n} · {p.pct}%
+            </span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )
+}
