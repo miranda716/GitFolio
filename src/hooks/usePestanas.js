@@ -52,5 +52,18 @@ export function usePestanas(validas) {
     })
   }, [])
 
-  return { abiertas: estado.abiertas, activa: estado.activa, abrir, activar, cerrar }
+  // Reordena: la pestaña `id` pasa a ocupar el lugar de la pestaña `haciaId`.
+  const mover = useCallback((id, haciaId) => {
+    setEstado((e) => {
+      const desde = e.abiertas.indexOf(id)
+      const hasta = e.abiertas.indexOf(haciaId)
+      if (desde === -1 || hasta === -1 || desde === hasta) return e
+      const abiertas = [...e.abiertas]
+      abiertas.splice(desde, 1)
+      abiertas.splice(hasta, 0, id)
+      return { ...e, abiertas }
+    })
+  }, [])
+
+  return { abiertas: estado.abiertas, activa: estado.activa, abrir, activar, cerrar, mover }
 }
