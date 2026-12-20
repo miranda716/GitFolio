@@ -1,0 +1,241 @@
+/* La pestaña reutiliza .seccion, .titulo-seccion, .titulo-fila, .enlace,
+   .pildora, .icono-herr y las listas de Home.css (se cargan con el panel izquierdo). */
+
+.proyecto-tab {
+  padding-bottom: 28px;
+}
+
+.proyecto-cabecera {
+  padding: 18px 20px 0;
+}
+
+.proyecto-ruta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.proyecto-titulo-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.proyecto-titulo {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.proyecto-intro {
+  margin: 8px 0 0;
+  max-width: 62ch;
+}
+.proyecto-intro.pendiente {
+  color: var(--muted);
+}
+
+/* ---------- abrir área de trabajo ---------- */
+.area {
+  margin-top: 16px;
+}
+
+.boton-area {
+  height: 34px;
+  padding: 0 18px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  cursor: pointer;
+}
+.boton-area:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.boton-area:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.area-nota {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.area-bloqueados {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--warn);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  font-size: 12px;
+}
+.area-bloqueados p {
+  margin: 0 0 6px;
+}
+.area-bloqueados ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+.area-bloqueados a {
+  color: var(--text);
+}
+
+/* ---------- herramientas ---------- */
+.herramientas-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.herramientas-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.enlace-herr {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.enlace-herr:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.icono-herr sup {
+  margin-left: 1px;
+  font-size: 8px;
+  line-height: 0;
+}
+
+.herramientas-lenguajes {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------- test contra main ---------- */
+.estado-ramas {
+  padding: 12px 18px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.estado-ramas-linea {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.estado-ramas-linea + .estado-ramas-linea {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.rama-texto {
+  color: var(--test);
+}
+
+/* ---------- estructura ---------- */
+.arbol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.arbol.raiz {
+  padding: 2px 0;
+}
+.arbol .arbol {
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+
+.nodo {
+  line-height: 1.9;
+}
+.nodo.archivo {
+  padding-left: 16px;
+  color: var(--text);
+}
+.nodo.carpeta.vacia {
+  padding-left: 16px;
+  color: var(--muted);
+}
+
+.nodo summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+.nodo summary::-webkit-details-marker {
+  display: none;
+}
+.nodo summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 16px;
+}
+.nodo details[open] > summary::before {
+  content: '▾';
+}
+.nodo summary:hover {
+  color: var(--text);
+}
+
+/* ---------- reglas y contexto ---------- */
+.lista-md {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fila-md {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.md-nombre {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- tareas del proyecto ---------- */
+.ptarea-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ptarea {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ptarea-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ptarea-vacia {
+  margin: 0;
+  color: var(--muted);
+}

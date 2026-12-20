@@ -1,3 +1,4 @@
+import ProjectTab from '../ProjectTab/ProjectTab.jsx'
 import './PanelDerecho.css'
 
 function IconoAmpliar() {
@@ -17,11 +18,60 @@ function IconoOcultar() {
   )
 }
 
-export default function PanelDerecho({ ampliado, onAmpliar, onOcultar }) {
+export default function PanelDerecho({
+  ampliado,
+  onAmpliar,
+  onOcultar,
+  proyectos,
+  abiertas,
+  activa,
+  onActivar,
+  onCerrar,
+  pushes,
+  tareas,
+}) {
+  const proyecto = (id) => proyectos.find((p) => p.id === id)
+  const proyectoActivo = activa ? proyecto(activa) : null
+
   return (
     <section className="panel-der">
       <header className="barra-pestanas">
-        <div className="pestanas" />
+        <div className="pestanas" role="tablist" aria-label="Proyectos abiertos">
+          {abiertas.map((id) => {
+            const p = proyecto(id)
+            const esActiva = id === activa
+            return (
+              <div
+                className={'pestana ' + p.color + (esActiva ? ' activa' : '')}
+                key={id}
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id={`pestana-${id}`}
+                  aria-selected={esActiva}
+                  aria-controls="contenido-pestana"
+                  className="pestana-boton"
+                  onClick={() => onActivar(id)}
+                >
+                  <span className="pestana-icono" aria-hidden="true" />
+                  <span className="pestana-nombre">{p.nombre}</span>
+                </button>
+                {esActiva && (
+                  <button
+                    type="button"
+                    className="pestana-cerrar"
+                    onClick={() => onCerrar(id)}
+                    title={`Cerrar ${p.nombre}`}
+                    aria-label={`Cerrar ${p.nombre}`}
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+            )
+          })}
+        </div>
         <div className="barra-botones">
           <button
             type="button"
@@ -44,9 +94,27 @@ export default function PanelDerecho({ ampliado, onAmpliar, onOcultar }) {
           </button>
         </div>
       </header>
-      <div className="vacio">
-        <p>Ningún proyecto abierto — Elige uno de la lista</p>
-      </div>
+
+      {proyectoActivo ? (
+        <div
+          className="contenido-pestana"
+          id="contenido-pestana"
+          role="tabpanel"
+          aria-labelledby={`pestana-${proyectoActivo.id}`}
+        >
+          <ProjectTab
+            key={proyectoActivo.id}
+            proyecto={proyectoActivo}
+            proyectos={proyectos}
+            pushes={pushes.filter((x) => x.proyectoId === proyectoActivo.id)}
+            tareas={tareas.filter((t) => t.proyectoId === proyectoActivo.id)}
+          />
+        </div>
+      ) : (
+        <div className="vacio">
+          <p>Ningún proyecto abierto — Elige uno de la lista</p>
+        </div>
+      )}
     </section>
   )
 }

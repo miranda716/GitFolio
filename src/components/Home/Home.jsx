@@ -6,11 +6,11 @@ import Contribuciones from './Contribuciones.jsx'
 import { PROYECTOS, PUSHES, TAREAS } from '../../data/mock.js'
 import './Home.css'
 
-export default function Home({ abiertos, onAlternarProyecto }) {
+export default function Home({ abiertos, onAbrirProyecto }) {
   return (
     <div className="home">
       <Perfil />
-      <Proyectos proyectos={PROYECTOS} abiertos={abiertos} onAlternar={onAlternarProyecto} />
+      <Proyectos proyectos={PROYECTOS} abiertos={abiertos} onAbrir={onAbrirProyecto} />
       <HistorialPush pushes={PUSHES} proyectos={PROYECTOS} />
       <Tareas tareas={TAREAS} proyectos={PROYECTOS} />
       <Contribuciones />

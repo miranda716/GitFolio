@@ -12,15 +12,67 @@ export const PROYECTOS = [
     nombre: 'GitFolio',
     color: 'azul', // color de la tarjeta al pasar el cursor y al estar activa
     etiquetas: ['personal', 'web'],
-    lenguajes: ['JS', 'HTML'],
-    cuentas: [2],
+    lenguajes: ['JS', 'HTML', 'CSS'],
+    cuentas: [1, 2],
+    intro:
+      'Mi estudio de trabajo personal: reúne mis proyectos, mi actividad de desarrollo y mis tareas pendientes en una sola pantalla.',
+    // Los links son de ejemplo; los reales los pasa el usuario.
     herramientas: [
-      { tipo: 'github', cuenta: 2 },
-      { tipo: 'gitlab', cuenta: 2 },
-      { tipo: 'cloudflare', cuenta: 2 },
-      { tipo: 'supabase', cuenta: 2 },
-      { tipo: 'claude', cuenta: 2 },
+      { tipo: 'github', cuenta: 1, url: 'https://github.com/cmirandagarces33' },
+      { tipo: 'github', cuenta: 2, url: 'https://github.com/miranda716/GitFolio' },
+      { tipo: 'gitlab', cuenta: 2, url: 'https://gitlab.com/cristian716-group/GitFolio' },
+      { tipo: 'cloudflare', cuenta: 1, url: 'https://dash.cloudflare.com/' },
+      { tipo: 'supabase', cuenta: 2, url: 'https://supabase.com/dashboard' },
+      { tipo: 'claude', cuenta: 2, url: 'https://claude.ai/projects' },
     ],
+    // Links que abre "Abrir área de trabajo" (editables a mano más adelante)
+    enlaces: [
+      { nombre: 'Repositorio en GitLab', url: 'https://gitlab.com/cristian716-group/GitFolio' },
+      { nombre: 'Repositorio en GitHub', url: 'https://github.com/miranda716/GitFolio' },
+      { nombre: 'Cloudflare', url: 'https://dash.cloudflare.com/' },
+      { nombre: 'Proyecto de Claude', url: 'https://claude.ai/projects' },
+    ],
+    // Estado de las ramas en GitHub y del espejo GitLab → test
+    ramas: { testAdelante: 3, espejo: 'al dia' },
+    // Árbol de carpetas: solo visual y de lectura
+    estructura: [
+      { nombre: '.github', tipo: 'carpeta', hijos: [{ nombre: 'workflows', tipo: 'carpeta', hijos: [{ nombre: 'sync-to-gitlab.yml', tipo: 'archivo' }] }] },
+      { nombre: 'images', tipo: 'carpeta', hijos: [] },
+      {
+        nombre: 'public',
+        tipo: 'carpeta',
+        hijos: [
+          {
+            nombre: 'avatares',
+            tipo: 'carpeta',
+            hijos: [
+              { nombre: 'cmirandagarces33.jpg', tipo: 'archivo' },
+              { nombre: 'miranda716.jpg', tipo: 'archivo' },
+            ],
+          },
+        ],
+      },
+      {
+        nombre: 'src',
+        tipo: 'carpeta',
+        hijos: [
+          { nombre: 'components', tipo: 'carpeta', hijos: [] },
+          { nombre: 'data', tipo: 'carpeta', hijos: [] },
+          { nombre: 'hooks', tipo: 'carpeta', hijos: [] },
+          { nombre: 'lib', tipo: 'carpeta', hijos: [] },
+          { nombre: 'styles', tipo: 'carpeta', hijos: [] },
+          { nombre: 'App.jsx', tipo: 'archivo' },
+          { nombre: 'main.jsx', tipo: 'archivo' },
+        ],
+      },
+      { nombre: '.gitlab-ci.yml', tipo: 'archivo' },
+      { nombre: 'index.html', tipo: 'archivo' },
+      { nombre: 'package.json', tipo: 'archivo' },
+      { nombre: 'README.md', tipo: 'archivo' },
+      { nombre: 'vite.config.js', tipo: 'archivo' },
+      { nombre: 'wrangler.jsonc', tipo: 'archivo' },
+    ],
+    archivosMd: [{ nombre: 'contexto_gitfolio.md' }, { nombre: 'reglas_de_trabajo.md' }],
   },
   {
     id: 'portafolio',

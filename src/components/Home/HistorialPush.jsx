@@ -69,7 +69,8 @@ function AvatarAutor({ cuenta }) {
   )
 }
 
-export default function HistorialPush({ pushes, proyectos }) {
+// `sinProyecto`: dentro de la pestaña de un proyecto no se repite su nombre.
+export default function HistorialPush({ pushes, proyectos, sinProyecto = false }) {
   const proyecto = (id) => proyectos.find((p) => p.id === id)
   const ordenados = [...pushes].sort((a, b) => new Date(b.fecha) - new Date(a.fecha))
 
@@ -93,9 +94,13 @@ export default function HistorialPush({ pushes, proyectos }) {
                   </span>
                   <span>{ACCIONES[p.accion]}</span>
                   <Pildora color={p.rama === 'main' ? 'var(--main)' : 'var(--test)'}>{p.rama}</Pildora>
-                  <span>
-                    · <span className={'nombre-proyecto ' + proyecto(p.proyectoId)?.color}>{proyecto(p.proyectoId)?.nombre}</span> · {p.cuenta}
-                  </span>
+                  {sinProyecto ? (
+                    <span>· {p.cuenta}</span>
+                  ) : (
+                    <span>
+                      · <span className={'nombre-proyecto ' + proyecto(p.proyectoId)?.color}>{proyecto(p.proyectoId)?.nombre}</span> · {p.cuenta}
+                    </span>
+                  )}
                 </div>
               </div>
               <div className="push-der">
