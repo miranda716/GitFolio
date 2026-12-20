@@ -1,13 +1,7 @@
-import { CUENTAS } from '../../data/cuentas.js'
+import { CODIGOS, tituloHerramienta as titulo } from '../../lib/herramientas.js'
 
-const CODIGOS = { github: 'GH', gitlab: 'GL', cloudflare: 'CF', supabase: 'SB', claude: 'Cl' }
-const NOMBRES = { github: 'GitHub', gitlab: 'GitLab', cloudflare: 'Cloudflare', supabase: 'Supabase', claude: 'Claude' }
-
-function titulo(h) {
-  return h.cuenta ? `${NOMBRES[h.tipo]} · ${CUENTAS[h.cuenta]}` : NOMBRES[h.tipo]
-}
-
-export default function Proyectos({ proyectos, abiertos, onAlternar }) {
+// Clic en una tarjeta: abre la pestaña del proyecto o la enfoca si ya está abierta.
+export default function Proyectos({ proyectos, abiertos, onAbrir }) {
   return (
     <section className="seccion">
       <h2 className="titulo-seccion">proyectos</h2>
@@ -21,11 +15,11 @@ export default function Proyectos({ proyectos, abiertos, onAlternar }) {
               role="button"
               tabIndex={0}
               aria-pressed={abierto}
-              onClick={() => onAlternar(p.id)}
+              onClick={() => onAbrir(p.id)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.preventDefault()
-                  onAlternar(p.id)
+                  onAbrir(p.id)
                 }
               }}
             >

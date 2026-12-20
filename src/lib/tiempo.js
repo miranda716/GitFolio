@@ -10,16 +10,16 @@ export function tiempoRelativo(fecha, ahora = Date.now()) {
   return `${Math.floor(ms / D)} d`
 }
 
-// Días desde el último cambio de la tarea (mínimo 1)
+// Días completos desde el último cambio de la tarea (0 si fue hoy)
 export function diasSinActualizar(fecha, ahora = Date.now()) {
-  return Math.max(1, Math.floor((ahora - new Date(fecha).getTime()) / D))
+  return Math.max(0, Math.floor((ahora - new Date(fecha).getTime()) / D))
 }
 
 export function etiquetaDias(n) {
   return n === 1 ? '1 día' : `${n} días`
 }
 
-// Cortes provisionales (por confirmar): 1–2 verde, 3–5 naranja, 6+ rojo
+// Cortes provisionales (por confirmar): 0–2 verde, 3–5 naranja, 6+ rojo
 export function colorContador(n) {
   if (n <= 2) return 'var(--test)'
   if (n <= 5) return 'var(--warn)'

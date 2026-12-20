@@ -1,6 +1,7 @@
 .panel-der {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -19,7 +20,13 @@
   flex: 1;
   min-width: 0;
   display: flex;
+  align-items: center;
   gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.pestanas::-webkit-scrollbar {
+  display: none;
 }
 
 .barra-botones {
@@ -56,4 +63,82 @@
 
 .vacio p {
   margin: 0;
+}
+
+/* ---------- pestañas ---------- */
+.pestana {
+  --c: var(--azul);
+  flex: none;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+}
+.pestana.azul { --c: var(--azul); }   /* GitFolio */
+.pestana.rojo { --c: var(--rojo); }   /* Portafolio */
+
+.pestana:hover {
+  color: var(--text);
+}
+.pestana.activa {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--text);
+}
+
+.pestana-boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* con la ✕ al lado, el botón no necesita su margen derecho */
+.pestana.activa .pestana-boton {
+  padding-right: 6px;
+}
+
+.pestana-icono {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.55;
+}
+.pestana.activa .pestana-icono,
+.pestana:hover .pestana-icono {
+  opacity: 1;
+}
+
+.pestana-cerrar {
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+.pestana-cerrar:hover {
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* contenido de la pestaña: se desplaza por dentro del panel */
+.contenido-pestana {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
