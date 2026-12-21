@@ -10,7 +10,13 @@ export default function Home({ abiertos, onAbrirProyecto }) {
   return (
     <div className="home">
       <Perfil />
-      <Proyectos proyectos={PROYECTOS} abiertos={abiertos} onAbrir={onAbrirProyecto} />
+      <Proyectos
+        proyectos={PROYECTOS}
+        pushes={PUSHES}
+        tareas={TAREAS}
+        abiertos={abiertos}
+        onAbrir={onAbrirProyecto}
+      />
       <HistorialPush pushes={PUSHES} proyectos={PROYECTOS} />
       <Tareas tareas={TAREAS} proyectos={PROYECTOS} />
       <Contribuciones />

@@ -16,7 +16,7 @@ function IconoOcultar() {
 
 export default function Split({ izquierda, derecha }) {
   const contenedor = useRef(null)
-  const [pct, setPct] = useState(50)
+  const [pct, setPct] = useState(34)
   const [oculto, setOculto] = useState(false)
   const [ampliado, setAmpliado] = useState(false)
   const [arrastrando, setArrastrando] = useState(false)

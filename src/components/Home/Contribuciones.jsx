@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONTRIBUCIONES } from '../../data/contribuciones.js'
 import { claveDia } from '../../lib/tiempo.js'
+import IconoHerramienta from './IconoHerramienta.jsx'
 
 const CELDA = 11
 const HUECO = 3
@@ -96,7 +97,9 @@ function Grafica({ def, porDia, semanas }) {
     <div className={`grafica ${def.color}`}>
       <div className="grafica-cabecera">
         <span className="grafica-nombre">{def.cuenta}</span>
-        <span className="grafica-etiqueta">{def.etiqueta}</span>
+        <span className="grafica-etiqueta" role="img" aria-label={def.etiqueta} title={def.etiqueta}>
+          <IconoHerramienta tipo={def.plataforma} />
+        </span>
       </div>
 
       <div className="grafica-cuerpo">
