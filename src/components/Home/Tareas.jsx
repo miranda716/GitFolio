@@ -51,6 +51,7 @@ function Flecha({ lado }) {
 export default function Tareas({ tareas, proyectos }) {
   const [pagina, setPagina] = useState(0)
   const [direccion, setDireccion] = useState('sig')
+  const [filtro, setFiltro] = useState(null) // id de proyecto, o null = todas
 
   const proyecto = (id) => proyectos.find((p) => p.id === id)
   // solo pendientes, de todos los proyectos, de la más nueva a la más vieja
@@ -58,10 +59,16 @@ export default function Tareas({ tareas, proyectos }) {
     .filter((t) => t.estado === 'pendiente')
     .sort((a, b) => new Date(b.creada) - new Date(a.creada))
 
+  // si el proyecto filtrado ya no tiene pendientes, se vuelven a mostrar todas
+  const filtroActivo = pendientes.some((t) => t.proyectoId === filtro) ? filtro : null
+  const lista = filtroActivo
+    ? pendientes.filter((t) => t.proyectoId === filtroActivo)
+    : pendientes
+
   // si se completan tareas y sobran páginas, se vuelve a la última
-  const paginas = Math.max(1, Math.ceil(pendientes.length / POR_PAGINA))
+  const paginas = Math.max(1, Math.ceil(lista.length / POR_PAGINA))
   const actual = Math.min(pagina, paginas - 1)
-  const visibles = pendientes.slice(actual * POR_PAGINA, (actual + 1) * POR_PAGINA)
+  const visibles = lista.slice(actual * POR_PAGINA, (actual + 1) * POR_PAGINA)
   const inicio = actual * POR_PAGINA + 1
   const fin = actual * POR_PAGINA + visibles.length
 
@@ -72,6 +79,12 @@ export default function Tareas({ tareas, proyectos }) {
   const siguiente = () => ir((actual + 1) % paginas, 'sig')
   const anterior = () => ir((actual - 1 + paginas) % paginas, 'ant')
   const irA = (n) => ir(n, n > actual ? 'sig' : 'ant')
+  // al cambiar de filtro se vuelve a la primera página
+  const filtrar = (id) => {
+    setDireccion('sig')
+    setPagina(0)
+    setFiltro(id)
+  }
 
   return (
     <section className="seccion seccion-borde">
@@ -89,7 +102,7 @@ export default function Tareas({ tareas, proyectos }) {
           <>
             <div className="tareas-cuerpo">
               <ul
-                key={actual}
+                key={`${filtroActivo}-${actual}`}
                 className={'lista-tareas ' + direccion + (paginas > 1 ? ' paginado' : '')}
               >
                 {visibles.map((t) => {
@@ -157,12 +170,17 @@ export default function Tareas({ tareas, proyectos }) {
                     </button>
                   </div>
                   <span className="carrusel-cuenta" aria-live="polite">
-                    Tareas {inicio === fin ? inicio : `${inicio}–${fin}`} de {pendientes.length}
+                    Tareas {inicio === fin ? inicio : `${inicio}–${fin}`} de {lista.length}
                   </span>
                 </div>
               )}
 
-              <GraficaTareas tareas={pendientes} proyectos={proyectos} />
+              <GraficaTareas
+                tareas={pendientes}
+                proyectos={proyectos}
+                filtro={filtroActivo}
+                onFiltro={filtrar}
+              />
             </div>
           </>
         )}

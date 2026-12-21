@@ -657,6 +657,74 @@
   white-space: nowrap;
 }
 
+/* filtro por proyecto: botón All, partes de la dona y filas de la leyenda */
+.tareas-grafica {
+  position: relative;
+}
+.btn-all {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  line-height: 20px;
+  cursor: pointer;
+}
+.btn-all:hover {
+  color: var(--text);
+}
+.btn-all.activo {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.anillo-seg {
+  cursor: pointer;
+}
+.anillo-seg.sel {
+  stroke-width: 15;
+}
+.anillo-seg.tenue {
+  opacity: 0.3;
+}
+
+.dona-fila {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.dona-fila:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.dona-fila.sel {
+  background: color-mix(in srgb, var(--text) 14%, transparent);
+}
+.dona-fila.tenue {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .anillo-seg {
+    transition: stroke-width 0.15s, opacity 0.15s;
+  }
+}
+
 /* ---------- gráficas de contribuciones ---------- */
 .graficas {
   display: flex;
