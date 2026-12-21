@@ -1,5 +1,5 @@
 import { tituloHerramienta as titulo } from '../../lib/herramientas.js'
-import { haceTexto } from '../../lib/tiempo.js'
+import { fechaCompleta, tiempoRelativo } from '../../lib/tiempo.js'
 import IconoHerramienta from './IconoHerramienta.jsx'
 
 // Último push de un proyecto (el más reciente), o null si no tiene
@@ -55,9 +55,17 @@ export default function Proyectos({ proyectos, pushes, tareas, abiertos, onAbrir
                 </span>
               </div>
               <div className="tarjeta-fila">
-                <span className="tarjeta-meta">
-                  {push && <>{haceTexto(push.fecha)} · </>}
-                  {pendientes} {pendientes === 1 ? 'tarea' : 'tareas'}
+                <span className="tarjeta-datos">
+                  {push && (
+                    <span className="dato-vivo" title={`Último push: ${fechaCompleta(push.fecha)}`}>
+                      <b>{tiempoRelativo(push.fecha)}</b>
+                      <small>último push</small>
+                    </span>
+                  )}
+                  <span className="dato-vivo">
+                    <b>{pendientes}</b>
+                    <small>{pendientes === 1 ? 'tarea' : 'tareas'}</small>
+                  </span>
                 </span>
                 <span className="tarjeta-herramientas">
                   {p.herramientas.map((h, i) => (

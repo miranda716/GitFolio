@@ -137,10 +137,35 @@
   gap: 8px 12px;
 }
 
-/* último push y tareas pendientes */
-.tarjeta-meta {
+/* último push y tareas pendientes: cifra con su etiqueta debajo */
+.tarjeta-datos {
+  display: flex;
+  align-items: stretch;
   min-width: 0;
-  font-size: 12px;
+}
+.dato-vivo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 10px;
+}
+.dato-vivo:first-child {
+  padding-left: 0;
+}
+.dato-vivo:last-child {
+  padding-right: 0;
+}
+.dato-vivo + .dato-vivo {
+  border-left: 1px solid var(--border);
+}
+.dato-vivo b {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.dato-vivo small {
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .tarjeta-nombre {
