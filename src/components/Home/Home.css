@@ -661,7 +661,7 @@
 
 .grafica-cabecera {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
@@ -671,9 +671,15 @@
   font-weight: 500;
 }
 
+/* solo el logo de la plataforma, sin burbuja; sigue el color del texto del tema */
 .grafica-etiqueta {
-  color: var(--muted);
-  font-size: 12px;
+  display: inline-flex;
+  color: var(--text);
+}
+.grafica-etiqueta svg {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .grafica-cuerpo {
