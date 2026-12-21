@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CONTRIBUCIONES } from '../../data/contribuciones.js'
 import { claveDia } from '../../lib/tiempo.js'
+import IconoHerramienta from './IconoHerramienta.jsx'
 
 const CELDA = 11
 const HUECO = 3
