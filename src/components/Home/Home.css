@@ -163,12 +163,14 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--border);
-  border-radius: 50%;
+  border-radius: 8px; /* cuadro redondeado, como los logos de origen */
+  background: #242938; /* oscuro fijo, también en el tema claro */
+  color: #fff; /* GitHub y la parte blanca de Cloudflare */
   font-size: 10px;
 }
 .icono-herr svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   display: block;
 }
 .tarjeta-proyecto:hover .icono-herr,
