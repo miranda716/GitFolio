@@ -211,8 +211,3 @@
 .columna + .columna {
   border-left: 1px solid var(--border);
 }
-
-/* contenido de la pestaña: se desplaza por dentro de su columna */
-.contenido-pestana {
-  overflow-y: auto;
-}

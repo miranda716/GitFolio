@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Desplazable from '../Desplazable/Desplazable.jsx'
 import ProjectTab from '../ProjectTab/ProjectTab.jsx'
 import './PanelDerecho.css'
 
@@ -190,8 +191,9 @@ export default function PanelDerecho({
               )
             }
             return (
-              <div
-                className="columna contenido-pestana"
+              <Desplazable
+                className="columna"
+                color={p.color}
                 id={`contenido-${id}`}
                 role="tabpanel"
                 aria-labelledby={`pestana-${id}`}
@@ -203,7 +205,7 @@ export default function PanelDerecho({
                   pushes={pushes.filter((x) => x.proyectoId === id)}
                   tareas={tareas.filter((t) => t.proyectoId === id)}
                 />
-              </div>
+              </Desplazable>
             )
           })}
         </div>
