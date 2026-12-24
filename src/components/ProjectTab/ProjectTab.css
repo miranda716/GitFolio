@@ -239,3 +239,73 @@
   margin: 0;
   color: var(--muted);
 }
+
+/* ---------- actividad (línea de tiempo main / test) ---------- */
+.actividad-ejes {
+  position: relative;
+  width: 96px;
+  height: 18px;
+}
+.actividad-ejes span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.actividad-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actividad-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+}
+
+.actividad-carril {
+  flex: none;
+  overflow: visible;
+}
+.actividad-carril .guia {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.actividad-carril .curva {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.actividad-carril .punto {
+  fill: var(--c);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.actividad-carril.main { --c: var(--main); }
+.actividad-carril.test { --c: var(--test); }
+
+.actividad-titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actividad-der {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}

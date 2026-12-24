@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
-import HistorialPush from '../Home/HistorialPush.jsx'
+import Actividad from './Actividad.jsx'
 import { CODIGOS, tituloHerramienta } from '../../lib/herramientas.js'
 import { colorContador, diasSinActualizar, etiquetaDias } from '../../lib/tiempo.js'
 import './ProjectTab.css'
@@ -236,7 +236,7 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
       <Herramientas proyecto={p} />
       {p.ramas && <EstadoRamas ramas={p.ramas} />}
       <TareasProyecto tareas={tareas} />
-      {pushes.length > 0 && <HistorialPush pushes={pushes} proyectos={proyectos} sinProyecto />}
+      {pushes.length > 0 && <Actividad pushes={pushes} />}
       {p.estructura && <Estructura estructura={p.estructura} />}
       {p.archivosMd && <ReglasContexto archivos={p.archivosMd} />}
     </article>
