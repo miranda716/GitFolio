@@ -47,6 +47,9 @@ export default function PanelDerecho({
   proyectos,
   abiertas,
   activa,
+  vista,
+  segunda,
+  onVista,
   onActivar,
   onCerrar,
   onMover,
@@ -58,7 +61,13 @@ export default function PanelDerecho({
   const [sobre, setSobre] = useState(null)
 
   const proyecto = (id) => proyectos.find((p) => p.id === id)
-  const proyectoActivo = activa ? proyecto(activa) : null
+  const dividida = vista === '1x2'
+
+  // Proyectos a la vista: en 1x1 solo la activa; en 1x2 la pestaña 1 (fija) y la columna 2
+  const columnas = dividida
+    ? [abiertas[0] ?? null, segunda]
+    : [activa]
+  const aLaVista = (id) => columnas.includes(id)
 
   const terminarArrastre = () => {
     setArrastrada(null)
@@ -79,7 +88,9 @@ export default function PanelDerecho({
             <div className="pestanas" role="tablist" aria-label="Proyectos abiertos">
               {abiertas.map((id) => {
                 const p = proyecto(id)
-                const esActiva = id === activa
+                const esActiva = aLaVista(id)
+                // en 1x2 la pestaña 1 es fija: no se arrastra ni recibe otra encima
+                const fija = dividida && abiertas[0] === id
                 return (
                   <div
                     className={
@@ -87,21 +98,22 @@ export default function PanelDerecho({
                       (arrastrada === id ? ' arrastrada' : '') + ladoDestino(id)
                     }
                     key={id}
-                    draggable
+                    draggable={!fija}
                     onDragStart={(e) => {
+                      if (fija) return e.preventDefault()
                       e.dataTransfer.effectAllowed = 'move'
                       e.dataTransfer.setData('text/plain', id)
                       setArrastrada(id)
                     }}
                     onDragOver={(e) => {
-                      if (arrastrada === null) return
+                      if (arrastrada === null || fija) return
                       e.preventDefault()
                       e.dataTransfer.dropEffect = 'move'
                       if (sobre !== id) setSobre(id)
                     }}
                     onDrop={(e) => {
                       e.preventDefault()
-                      if (arrastrada !== null && arrastrada !== id) onMover(arrastrada, id)
+                      if (arrastrada !== null && !fija && arrastrada !== id) onMover(arrastrada, id)
                       terminarArrastre()
                     }}
                     onDragEnd={terminarArrastre}
@@ -111,7 +123,7 @@ export default function PanelDerecho({
                       role="tab"
                       id={`pestana-${id}`}
                       aria-selected={esActiva}
-                      aria-controls="contenido-pestana"
+                      aria-controls={`contenido-${id}`}
                       className="pestana-boton"
                       onClick={() => onActivar(id)}
                     >
@@ -132,12 +144,12 @@ export default function PanelDerecho({
           )}
         </div>
         <div className="barra-botones">
-          {/* Selector de vista: por ahora sin función (la división llega después) */}
           <div className="vista" role="group" aria-label="Vista del panel de trabajo">
             <button
               type="button"
-              className="vista-b on"
-              aria-pressed="true"
+              className={'vista-b' + (!dividida ? ' on' : '')}
+              aria-pressed={!dividida}
+              onClick={() => onVista('1x1')}
               title="Vista 1x1: panel izquierdo y derecho"
               aria-label="Vista 1x1"
             >
@@ -145,10 +157,11 @@ export default function PanelDerecho({
             </button>
             <button
               type="button"
-              className="vista-b"
-              aria-disabled="true"
-              title="Vista 1x2: dos proyectos lado a lado (llega más adelante)"
-              aria-label="Vista 1x2 (llega más adelante)"
+              className={'vista-b' + (dividida ? ' on' : '')}
+              aria-pressed={dividida}
+              onClick={() => onVista('1x2')}
+              title="Vista 1x2: dos proyectos lado a lado"
+              aria-label="Vista 1x2"
             >
               <IconoVista1x2 />
             </button>
@@ -165,20 +178,34 @@ export default function PanelDerecho({
         </div>
       </header>
 
-      {proyectoActivo ? (
-        <div
-          className="contenido-pestana"
-          id="contenido-pestana"
-          role="tabpanel"
-          aria-labelledby={`pestana-${proyectoActivo.id}`}
-        >
-          <ProjectTab
-            key={proyectoActivo.id}
-            proyecto={proyectoActivo}
-            proyectos={proyectos}
-            pushes={pushes.filter((x) => x.proyectoId === proyectoActivo.id)}
-            tareas={tareas.filter((t) => t.proyectoId === proyectoActivo.id)}
-          />
+      {abiertas.length > 0 ? (
+        <div className="columnas">
+          {columnas.map((id, n) => {
+            const p = id ? proyecto(id) : null
+            if (!p) {
+              return (
+                <div className="columna vacio" key={`vacia-${n}`}>
+                  <p>Elige otro proyecto de la lista o una pestaña de arriba</p>
+                </div>
+              )
+            }
+            return (
+              <div
+                className="columna contenido-pestana"
+                id={`contenido-${id}`}
+                role="tabpanel"
+                aria-labelledby={`pestana-${id}`}
+                key={id}
+              >
+                <ProjectTab
+                  proyecto={p}
+                  proyectos={proyectos}
+                  pushes={pushes.filter((x) => x.proyectoId === id)}
+                  tareas={tareas.filter((t) => t.proyectoId === id)}
+                />
+              </div>
+            )
+          })}
         </div>
       ) : (
         <div className="vacio">

@@ -193,14 +193,26 @@
   background: color-mix(in srgb, var(--text) 12%, transparent);
   color: var(--text);
 }
-.vista-b[aria-disabled='true'] {
-  cursor: default;
-  opacity: 0.6;
+.vista-b:hover:not(.on) {
+  color: var(--text);
 }
 
-/* contenido de la pestaña: se desplaza por dentro del panel */
-.contenido-pestana {
+/* columnas del panel: una en 1x1, dos en 1x2 */
+.columnas {
   flex: 1;
   min-height: 0;
+  display: flex;
+}
+.columna {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.columna + .columna {
+  border-left: 1px solid var(--border);
+}
+
+/* contenido de la pestaña: se desplaza por dentro de su columna */
+.contenido-pestana {
   overflow-y: auto;
 }
