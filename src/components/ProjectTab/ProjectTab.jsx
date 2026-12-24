@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
 import Actividad from './Actividad.jsx'
+import TareasProyecto from './TareasProyecto.jsx'
 import { CODIGOS, tituloHerramienta } from '../../lib/herramientas.js'
-import { colorContador, diasSinActualizar, etiquetaDias } from '../../lib/tiempo.js'
 import './ProjectTab.css'
 
 function etiquetaCuentas(cuentas) {
@@ -178,39 +178,6 @@ function ReglasContexto({ archivos }) {
           </li>
         ))}
       </ul>
-    </section>
-  )
-}
-
-// ---------- tareas del proyecto ----------
-// Solo las pendientes, de la más nueva a la más vieja. De solo lectura:
-// crear y marcar tareas llega en el bloque de tareas.
-function TareasProyecto({ tareas }) {
-  const pendientes = tareas
-    .filter((t) => t.estado === 'pendiente')
-    .sort((a, b) => new Date(b.creada) - new Date(a.creada))
-  return (
-    <section className="seccion">
-      <div className="titulo-fila">
-        <h2 className="titulo-seccion">tareas</h2>
-        <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
-          + nueva
-        </button>
-      </div>
-      {pendientes.length === 0 ? (
-        <p className="ptarea-vacia">No hay tareas pendientes.</p>
-      ) : (
-        <ul className="ptarea-lista">
-          {pendientes.map((t) => (
-            <li className="ptarea" key={t.id}>
-              <span className="ptarea-texto">{t.titulo}</span>
-              <Pildora color={colorContador(diasSinActualizar(t.actualizada))}>
-                {etiquetaDias(diasSinActualizar(t.actualizada))}
-              </Pildora>
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   )
 }
