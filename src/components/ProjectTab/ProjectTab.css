@@ -57,20 +57,58 @@
 }
 
 .boton-area {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   height: 34px;
   padding: 0 18px;
   border: 1px solid var(--accent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
   color: var(--accent);
+  font: inherit;
   cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
-.boton-area:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--accent) 22%, transparent);
+/* al pasar el cursor: se rellena de ámbar y un aro se expande y se desvanece */
+.boton-area:hover:not(:disabled),
+.boton-area:focus-visible:not(:disabled) {
+  background: var(--accent);
+  color: var(--bg);
+}
+.boton-area::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+}
+.boton-area:hover:not(:disabled)::after,
+.boton-area:focus-visible:not(:disabled)::after {
+  animation: aro-boton 1s ease-out infinite;
+}
+@keyframes aro-boton {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.14, 1.5);
+    opacity: 0;
+  }
 }
 .boton-area:disabled {
   cursor: default;
   opacity: 0.5;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton-area:hover:not(:disabled)::after,
+  .boton-area:focus-visible:not(:disabled)::after {
+    animation: none;
+  }
 }
 
 /* en columnas angostas (vista 1x2) la acción baja y se alinea a la izquierda */

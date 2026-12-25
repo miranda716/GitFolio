@@ -88,7 +88,11 @@ function AbrirArea({ enlaces }) {
         disabled={enlaces.length === 0}
         title="Abre los links de este proyecto en pestañas nuevas"
       >
-        Abrir área de trabajo ↗
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="2" y="3" width="12" height="10" rx="2" />
+          <path d="M2 6.5h12M4.5 4.75h.01M6.5 4.75h.01" />
+        </svg>
+        <span>Abrir área de trabajo</span>
       </button>
       {bloqueados.length > 0 && (
         <div className="area-bloqueados" role="status">
