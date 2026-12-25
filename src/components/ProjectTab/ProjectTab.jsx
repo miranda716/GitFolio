@@ -204,7 +204,6 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
     <article className="proyecto-tab">
       <header className="proyecto-cabecera">
         <div className="proyecto-texto">
-          <p className="proyecto-ruta">~/proyectos/{p.id}</p>
           <div className="proyecto-titulo-fila">
             <h1 className="proyecto-titulo">{p.nombre}</h1>
             {[...p.cuentas].reverse().map((c) => (
