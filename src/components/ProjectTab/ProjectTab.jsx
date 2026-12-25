@@ -4,55 +4,54 @@ import Actividad from './Actividad.jsx'
 import TareasProyecto from './TareasProyecto.jsx'
 import IconoHerramienta from '../Home/IconoHerramienta.jsx'
 import { tituloHerramienta } from '../../lib/herramientas.js'
+import { CUENTAS } from '../../data/cuentas.js'
 import './ProjectTab.css'
-
-function etiquetaCuentas(cuentas) {
-  return cuentas.length > 1 ? `cuentas ${cuentas.join(' y ')}` : `cuenta ${cuentas[0]}`
-}
 
 // ---------- herramientas ----------
 function Herramientas({ proyecto }) {
   const variasCuentas = proyecto.cuentas.length > 1
   return (
     <section className="seccion">
-      <div className="titulo-fila">
-        <h2 className="titulo-seccion">herramientas</h2>
-        {/* Sin acción por ahora: se activa en un bloque posterior */}
-        <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
-          editar enlaces
-        </button>
-      </div>
-      <div className="herramientas-fila">
-        <div className="herramientas-iconos">
-          {proyecto.herramientas.map((h, i) => {
-            // Con las dos cuentas, los iconos de GitHub llevan su número (1 / 2)
-            const numero = variasCuentas && h.tipo === 'github' ? h.cuenta : null
-            const contenido = (
-              <>
-                <IconoHerramienta tipo={h.tipo} />
-                {numero && <sup>{numero}</sup>}
-              </>
-            )
-            return h.url ? (
-              <a
-                className="icono-herr enlace-herr"
-                key={i}
-                href={h.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                title={tituloHerramienta(h)}
-                aria-label={`${tituloHerramienta(h)} (abre en una pestaña nueva)`}
-              >
-                {contenido}
-              </a>
-            ) : (
-              <span className="icono-herr" key={i} title={tituloHerramienta(h)}>
-                {contenido}
-              </span>
-            )
-          })}
+      <div className="lista-push herr-panel">
+        <h2 className="titulo-borde">herramientas</h2>
+        <div className="herramientas-fila">
+          <div className="herramientas-iconos">
+            {proyecto.herramientas.map((h, i) => {
+              // Con las dos cuentas, los iconos de GitHub llevan su número (1 / 2)
+              const numero = variasCuentas && h.tipo === 'github' ? h.cuenta : null
+              const contenido = (
+                <>
+                  <IconoHerramienta tipo={h.tipo} />
+                  {numero && <sup>{numero}</sup>}
+                </>
+              )
+              return h.url ? (
+                <a
+                  className="icono-herr enlace-herr"
+                  key={i}
+                  href={h.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={tituloHerramienta(h)}
+                  aria-label={`${tituloHerramienta(h)} (abre en una pestaña nueva)`}
+                >
+                  {contenido}
+                </a>
+              ) : (
+                <span className="icono-herr" key={i} title={tituloHerramienta(h)}>
+                  {contenido}
+                </span>
+              )
+            })}
+          </div>
+          <div className="herramientas-lado">
+            <span className="herramientas-lenguajes">{proyecto.lenguajes.join(' · ')}</span>
+            {/* Sin acción por ahora: se activa en un bloque posterior */}
+            <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
+              editar enlaces
+            </button>
+          </div>
         </div>
-        <span className="herramientas-lenguajes">{proyecto.lenguajes.join(' · ')}</span>
       </div>
     </section>
   )
@@ -188,16 +187,22 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
   return (
     <article className="proyecto-tab">
       <header className="proyecto-cabecera">
-        <p className="proyecto-ruta">~/proyectos/{p.id}</p>
-        <div className="proyecto-titulo-fila">
-          <h1 className="proyecto-titulo">{p.nombre}</h1>
-          <Pildora color="var(--muted)">{etiquetaCuentas(p.cuentas)}</Pildora>
+        <div className="proyecto-texto">
+          <p className="proyecto-ruta">~/proyectos/{p.id}</p>
+          <div className="proyecto-titulo-fila">
+            <h1 className="proyecto-titulo">{p.nombre}</h1>
+            {[...p.cuentas].reverse().map((c) => (
+              <Pildora key={c} color="var(--muted)">
+                {CUENTAS[c]}
+              </Pildora>
+            ))}
+          </div>
+          {p.intro ? (
+            <p className="proyecto-intro">{p.intro}</p>
+          ) : (
+            <p className="proyecto-intro pendiente">Datos de ejemplo de este proyecto: pendientes.</p>
+          )}
         </div>
-        {p.intro ? (
-          <p className="proyecto-intro">{p.intro}</p>
-        ) : (
-          <p className="proyecto-intro pendiente">Datos de ejemplo de este proyecto: pendientes.</p>
-        )}
         <AbrirArea enlaces={p.enlaces ?? []} />
       </header>
 

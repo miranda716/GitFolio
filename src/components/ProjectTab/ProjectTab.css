@@ -3,10 +3,20 @@
 
 .proyecto-tab {
   padding-bottom: 28px;
+  container-type: inline-size;
 }
 
 .proyecto-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px 24px;
   padding: 18px 20px 0;
+}
+.proyecto-texto {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .proyecto-ruta {
@@ -33,6 +43,7 @@
 .proyecto-intro {
   margin: 8px 0 0;
   max-width: 62ch;
+  color: var(--muted);
 }
 .proyecto-intro.pendiente {
   color: var(--muted);
@@ -40,7 +51,8 @@
 
 /* ---------- abrir área de trabajo ---------- */
 .area {
-  margin-top: 16px;
+  flex: none;
+  text-align: right;
 }
 
 .boton-area {
@@ -66,7 +78,15 @@
   font-size: 12px;
 }
 
+/* en columnas angostas (vista 1x2) la acción baja y se alinea a la izquierda */
+@container (max-width: 640px) {
+  .area {
+    text-align: left;
+  }
+}
+
 .area-bloqueados {
+  text-align: left;
   margin-top: 10px;
   padding: 10px 14px;
   border: 1px solid var(--warn);
@@ -92,15 +112,42 @@
 /* ---------- herramientas ---------- */
 .herramientas-fila {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
 }
 
+.herr-panel {
+  padding: 18px 12px 12px;
+}
 .herramientas-iconos {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+.herramientas-lado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+/* logos más grandes: ocupan el panel como las etiquetas */
+.herr-panel .icono-herr {
+  position: relative;
+  width: 60px;
+  height: 42px;
+  border-radius: 12px;
+}
+.herr-panel .icono-herr svg {
+  width: 26px;
+  height: 26px;
+}
+.herr-panel .icono-herr sup {
+  right: 8px;
+  bottom: 5px;
+  font-size: 10px;
 }
 
 .enlace-herr {
@@ -111,9 +158,6 @@
 .enlace-herr:hover {
   border-color: var(--accent);
   color: var(--accent);
-}
-.proyecto-tab .icono-herr {
-  position: relative;
 }
 .icono-herr sup {
   position: absolute;
