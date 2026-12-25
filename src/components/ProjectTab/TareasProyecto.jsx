@@ -52,18 +52,29 @@ function TarjetaTarea({ tarea, activa, onElegir }) {
   )
 }
 
-function DetalleTarea({ tarea, onCambiar, onCerrar }) {
-  const [nota, setNota] = useState('')
+// "25 dic, 3:02 p. m."
+function fechaNota(fecha) {
+  return new Date(fecha).toLocaleString('es-CO', {
+    day: 'numeric',
+    month: 'short',
+    hour: 'numeric',
+    minute: '2-digit',
+  })
+}
 
-  function agregarNota() {
-    const texto = nota.trim()
-    if (!texto) return
+function DetalleTarea({ tarea, onCambiar, onCerrar }) {
+  const [texto, setTexto] = useState('')
+  const notas = tarea.notas ?? []
+
+  function guardar() {
+    const limpio = texto.trim()
+    if (!limpio) return
     const ahora = new Date().toISOString()
     onCambiar({
-      notas: [...(tarea.notas ?? []), { id: `n${Date.now()}`, texto, fecha: ahora }],
+      notas: [...notas, { id: `n${Date.now()}`, texto: limpio, fecha: ahora }],
       actualizada: ahora,
     })
-    setNota('')
+    setTexto('')
   }
 
   return (
@@ -76,54 +87,39 @@ function DetalleTarea({ tarea, onCambiar, onCerrar }) {
           onBlur={() => onCambiar({ actualizada: new Date().toISOString() })}
           aria-label="Título de la tarea"
         />
-        <button type="button" className="enlace" onClick={onCerrar}>
-          cerrar
+        <button type="button" className="pdetalle-cerrar" onClick={onCerrar} aria-label="Cerrar el detalle">
+          ×
         </button>
       </div>
 
-      <div className="pops">
-        <span className="pops-etiqueta">Ops</span>
-        <textarea
-          className="pops-texto"
-          rows={4}
-          value={tarea.descripcion ?? ''}
-          placeholder="Escribe aquí la descripción de la tarea"
-          onChange={(e) => onCambiar({ descripcion: e.target.value })}
-          onBlur={() => onCambiar({ actualizada: new Date().toISOString() })}
-          aria-label="Descripción de la tarea (Ops)"
-        />
-      </div>
-
       <div className="pnotas">
-        <p className="pnotas-titulo">notas</p>
-        {(tarea.notas ?? []).length === 0 ? (
+        <span className="pnotas-etiqueta">notas</span>
+        {notas.length === 0 ? (
           <p className="ptareas-vacia">Aún no hay notas.</p>
         ) : (
           <ul className="pnotas-lista">
-            {tarea.notas.map((n) => (
+            {notas.map((n) => (
               <li className="pnota" key={n.id}>
-                <span className="pnota-fecha">{haceTexto(n.fecha)}</span>
+                <span className="pnota-fecha">{fechaNota(n.fecha)}</span>
                 <span className="pnota-texto">{n.texto}</span>
               </li>
             ))}
           </ul>
         )}
-        <div className="pnotas-nueva">
-          <input
-            value={nota}
-            placeholder="Agregar una nota"
-            onChange={(e) => setNota(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && agregarNota()}
-            aria-label="Nueva nota"
-          />
-          <button type="button" className="enlace" onClick={agregarNota}>
-            agregar
-          </button>
-          {/* Sin acción por ahora: las imágenes llegan con la fase 2 */}
-          <button type="button" className="enlace" disabled title="Llega en la fase 2">
-            + imagen
-          </button>
-        </div>
+      </div>
+
+      <div className="peditor">
+        <textarea
+          rows={3}
+          value={texto}
+          placeholder="Escribe una nota"
+          onChange={(e) => setTexto(e.target.value)}
+          onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && guardar()}
+          aria-label="Nueva nota"
+        />
+        <button type="button" className="pguardar" onClick={guardar}>
+          Guardar
+        </button>
       </div>
     </div>
   )
@@ -133,7 +129,14 @@ function DetalleTarea({ tarea, onCambiar, onCerrar }) {
 // Provisional (fase 1): se guardan solo mientras la pestaña está abierta.
 export default function TareasProyecto({ tareas }) {
   const [lista, setLista] = useState(() =>
-    tareas.filter((t) => t.estado === 'pendiente'),
+    tareas
+      .filter((t) => t.estado === 'pendiente')
+      .map((t) => ({
+        ...t,
+        notas: t.descripcion
+          ? [{ id: `${t.id}-0`, texto: t.descripcion, fecha: t.creada }]
+          : [],
+      })),
   )
   const [elegida, setElegida] = useState(null)
   const [creando, setCreando] = useState(false)
@@ -153,7 +156,7 @@ export default function TareasProyecto({ tareas }) {
     const id = `nueva-${Date.now()}`
     setLista((l) => [
       ...l,
-      { id, titulo: texto, descripcion: '', estado: 'pendiente', creada: ahora, actualizada: ahora, notas: [] },
+      { id, titulo: texto, estado: 'pendiente', creada: ahora, actualizada: ahora, notas: [] },
     ])
     setElegida(id)
     setTitulo('')
@@ -169,61 +172,56 @@ export default function TareasProyecto({ tareas }) {
     <section className="seccion">
       <div className="lista-push ptareas">
         <h2 className="titulo-borde">tareas</h2>
-        <div className="ptareas-barra">
-          <button
-            type="button"
-            className="enlace"
-            onClick={() => setCreando(true)}
-            disabled={creando}
-          >
-            + crear
-          </button>
-        </div>
+        <div className={`ptareas-cuerpo${tarea ? ' con-detalle' : ''}`}>
+          <div className="ptareas-columna">
+            {creando ? (
+              <div className="ptarea-crear nueva">
+                <input
+                  autoFocus
+                  value={titulo}
+                  placeholder="Título de la tarea"
+                  onChange={(e) => setTitulo(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') crear()
+                    if (e.key === 'Escape') cancelar()
+                  }}
+                  aria-label="Título de la nueva tarea"
+                />
+                <button type="button" className="enlace" onClick={cancelar}>
+                  cancelar
+                </button>
+              </div>
+            ) : (
+              <button type="button" className="ptarea-crear" onClick={() => setCreando(true)}>
+                + crear
+              </button>
+            )}
 
-        {creando && (
-          <div className="ptarea-nueva">
-            <input
-              autoFocus
-              value={titulo}
-              placeholder="Título de la tarea"
-              onChange={(e) => setTitulo(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') crear()
-                if (e.key === 'Escape') cancelar()
-              }}
-              aria-label="Título de la nueva tarea"
-            />
-            <button type="button" className="enlace" onClick={crear}>
-              crear
-            </button>
-            <button type="button" className="enlace" onClick={cancelar}>
-              cancelar
-            </button>
+            {ordenadas.length === 0 && !creando ? (
+              <p className="ptareas-vacia">No hay tareas pendientes.</p>
+            ) : (
+              <ul className="ptareas-lista">
+                {ordenadas.map((t) => (
+                  <TarjetaTarea
+                    key={t.id}
+                    tarea={t}
+                    activa={t.id === elegida}
+                    onElegir={() => setElegida(t.id === elegida ? null : t.id)}
+                  />
+                ))}
+              </ul>
+            )}
           </div>
-        )}
 
-        {ordenadas.length === 0 && !creando ? (
-          <p className="ptareas-vacia">No hay tareas pendientes.</p>
-        ) : (
-          <ul className="ptareas-lista">
-            {ordenadas.map((t) => (
-              <TarjetaTarea
-                key={t.id}
-                tarea={t}
-                activa={t.id === elegida}
-                onElegir={() => setElegida(t.id === elegida ? null : t.id)}
-              />
-            ))}
-          </ul>
-        )}
-
-        {tarea && (
-          <DetalleTarea
-            tarea={tarea}
-            onCambiar={(c) => cambiar(tarea.id, c)}
-            onCerrar={() => setElegida(null)}
-          />
-        )}
+          {tarea && (
+            <DetalleTarea
+              key={tarea.id}
+              tarea={tarea}
+              onCambiar={(c) => cambiar(tarea.id, c)}
+              onCerrar={() => setElegida(null)}
+            />
+          )}
+        </div>
       </div>
     </section>
   )

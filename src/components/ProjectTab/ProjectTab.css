@@ -224,9 +224,54 @@
   gap: 10px;
   padding: 18px 12px 12px;
 }
-.ptareas-barra {
+.ptareas {
+  container-type: inline-size;
+}
+.ptareas-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.ptareas-columna {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+/* con espacio, el detalle entra a la derecha; si no, queda debajo */
+@container (min-width: 640px) {
+  .ptareas-cuerpo.con-detalle {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+.ptarea-crear {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ptarea-crear:hover,
+.ptarea-crear.nueva {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.ptarea-crear.nueva input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
 }
 .ptareas-lista {
   margin: 0;
@@ -280,37 +325,14 @@
   align-items: center;
   gap: 6px;
 }
-.ptarea-nueva {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px;
-  border: 1px dashed var(--accent);
-  border-radius: 14px;
-}
-.ptarea-nueva input,
-.pnotas-nueva input,
-.pdetalle-titulo,
-.pops-texto {
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-}
-.ptarea-nueva input,
-.pnotas-nueva input {
-  flex: 1;
-}
 .pdetalle {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 4px;
   padding: 12px 14px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--muted);
   border-radius: 14px;
+  background: var(--surface);
 }
 .pdetalle-cabecera {
   display: flex;
@@ -320,33 +342,36 @@
 }
 .pdetalle-titulo {
   flex: 1;
-  color: var(--accent);
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
 }
-.pops {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 10px 14px;
-  border: 1px solid var(--azul);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--azul) 10%, transparent);
+.pdetalle-cerrar {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
 }
-.pops-etiqueta {
-  color: var(--azul);
-  font-size: 12px;
-}
-.pops-texto {
-  width: 100%;
-  resize: vertical;
+.pdetalle-cerrar:hover {
+  color: var(--text);
 }
 .pnotas {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--azul);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--azul) 10%, transparent);
 }
-.pnotas-titulo {
-  margin: 0;
-  color: var(--muted);
+.pnotas-etiqueta {
+  color: var(--azul);
   font-size: 12px;
 }
 .pnotas-lista {
@@ -355,23 +380,56 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 .pnota {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 2px;
+}
+.pnota + .pnota {
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--azul) 25%, transparent);
 }
 .pnota-fecha {
-  flex: none;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11px;
 }
-.pnotas-nueva {
+.pnota-texto {
+  white-space: pre-wrap;
+}
+.peditor {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  flex-direction: column;
+  gap: 8px;
+}
+.peditor textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  resize: vertical;
+}
+.peditor textarea:focus {
+  border-color: var(--accent);
+}
+.pguardar {
+  align-self: flex-end;
+  padding: 0 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  line-height: 26px;
+  cursor: pointer;
+}
+.pguardar:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 /* ---------- actividad (línea de tiempo main / test) ---------- */
