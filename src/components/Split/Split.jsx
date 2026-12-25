@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import Desplazable from '../Desplazable/Desplazable.jsx'
 import './Split.css'
 
 const MIN = 25
@@ -51,7 +52,7 @@ export default function Split({ izquierda, derecha }) {
       className={'split' + (arrastrando ? ' arrastrando' : '')}
     >
       <div className="panel-izq" style={{ flexBasis: `calc(${anchoIzq}% - ${oculto ? 0 : 3}px)` }}>
-        {izquierda}
+        <Desplazable className="panel-izq-scroll">{izquierda}</Desplazable>
       </div>
 
       {!oculto && (

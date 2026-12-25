@@ -112,10 +112,15 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+.proyecto-tab .icono-herr {
+  position: relative;
+}
 .icono-herr sup {
-  margin-left: 1px;
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
   font-size: 8px;
-  line-height: 0;
+  line-height: 1;
 }
 
 .herramientas-lenguajes {
@@ -215,7 +220,15 @@
 }
 
 /* ---------- tareas del proyecto ---------- */
-.ptarea-lista {
+.ptareas {
+  gap: 10px;
+  padding: 18px 12px 12px;
+}
+.ptareas-barra {
+  display: flex;
+  justify-content: flex-end;
+}
+.ptareas-lista {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -223,19 +236,226 @@
   flex-direction: column;
   gap: 8px;
 }
+.ptareas-vacia {
+  margin: 0;
+  color: var(--muted);
+}
 .ptarea {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-.ptarea-texto {
+.ptarea:hover {
+  border-color: var(--muted);
+}
+.ptarea.activa {
+  border-color: var(--accent);
+}
+.ptarea-titulo {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ptarea-vacia {
+.ptarea-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ptarea-hace,
+.ptarea-dias {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ptarea-nueva {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 1px dashed var(--accent);
+  border-radius: 14px;
+}
+.ptarea-nueva input,
+.pnotas-nueva input,
+.pdetalle-titulo,
+.pops-texto {
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+}
+.ptarea-nueva input,
+.pnotas-nueva input {
+  flex: 1;
+}
+.pdetalle {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.pdetalle-cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pdetalle-titulo {
+  flex: 1;
+  color: var(--accent);
+}
+.pops {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px solid var(--azul);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--azul) 10%, transparent);
+}
+.pops-etiqueta {
+  color: var(--azul);
+  font-size: 12px;
+}
+.pops-texto {
+  width: 100%;
+  resize: vertical;
+}
+.pnotas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pnotas-titulo {
   margin: 0;
   color: var(--muted);
+  font-size: 12px;
+}
+.pnotas-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pnota {
+  display: flex;
+  gap: 10px;
+}
+.pnota-fecha {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+.pnotas-nueva {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- actividad (línea de tiempo main / test) ---------- */
+.actividad-ejes {
+  position: relative;
+  width: 96px;
+  height: 18px;
+  margin-left: 8px;
+}
+.actividad-ejes::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 48px;
+  width: 1px;
+  background: var(--border);
+}
+.actividad-ejes span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.actividad-lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actividad-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 8px;
+}
+
+.actividad-carril {
+  flex: none;
+  overflow: visible;
+}
+.actividad-carril .guia {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.actividad-carril .curva {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.actividad-carril .divisoria {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+.actividad-carril .curva.salto {
+  stroke-dasharray: 5 4;
+}
+.actividad-carril .punto {
+  fill: var(--c);
+}
+.actividad-carril.main { --c: var(--main); }
+.actividad-carril.test { --c: var(--test); }
+
+.actividad-titulo {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actividad-der {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  margin-right: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
 }

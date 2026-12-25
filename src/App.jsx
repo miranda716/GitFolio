@@ -11,7 +11,8 @@ const IDS_PROYECTOS = PROYECTOS.map((p) => p.id)
 
 export default function App() {
   const { tema, alternarTema } = useTheme()
-  const { abiertas, activa, abrir, activar, cerrar, mover } = usePestanas(IDS_PROYECTOS)
+  const { abiertas, activa, vista, segunda, abrir, activar, cerrar, mover, cambiarVista } =
+    usePestanas(IDS_PROYECTOS)
 
   // La ruta de la barra de estado sigue a la pestaña activa.
   const ruta = activa ? `~/proyectos/${activa}` : '~'
@@ -29,6 +30,9 @@ export default function App() {
             proyectos={PROYECTOS}
             abiertas={abiertas}
             activa={activa}
+            vista={vista}
+            segunda={segunda}
+            onVista={cambiarVista}
             onActivar={activar}
             onCerrar={cerrar}
             onMover={mover}

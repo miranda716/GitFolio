@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
-import HistorialPush from '../Home/HistorialPush.jsx'
-import { CODIGOS, tituloHerramienta } from '../../lib/herramientas.js'
-import { colorContador, diasSinActualizar, etiquetaDias } from '../../lib/tiempo.js'
+import Actividad from './Actividad.jsx'
+import TareasProyecto from './TareasProyecto.jsx'
+import IconoHerramienta from '../Home/IconoHerramienta.jsx'
+import { tituloHerramienta } from '../../lib/herramientas.js'
 import './ProjectTab.css'
 
 function etiquetaCuentas(cuentas) {
@@ -28,7 +29,7 @@ function Herramientas({ proyecto }) {
             const numero = variasCuentas && h.tipo === 'github' ? h.cuenta : null
             const contenido = (
               <>
-                {CODIGOS[h.tipo]}
+                <IconoHerramienta tipo={h.tipo} />
                 {numero && <sup>{numero}</sup>}
               </>
             )
@@ -182,39 +183,6 @@ function ReglasContexto({ archivos }) {
   )
 }
 
-// ---------- tareas del proyecto ----------
-// Solo las pendientes, de la más nueva a la más vieja. De solo lectura:
-// crear y marcar tareas llega en el bloque de tareas.
-function TareasProyecto({ tareas }) {
-  const pendientes = tareas
-    .filter((t) => t.estado === 'pendiente')
-    .sort((a, b) => new Date(b.creada) - new Date(a.creada))
-  return (
-    <section className="seccion">
-      <div className="titulo-fila">
-        <h2 className="titulo-seccion">tareas</h2>
-        <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
-          + nueva
-        </button>
-      </div>
-      {pendientes.length === 0 ? (
-        <p className="ptarea-vacia">No hay tareas pendientes.</p>
-      ) : (
-        <ul className="ptarea-lista">
-          {pendientes.map((t) => (
-            <li className="ptarea" key={t.id}>
-              <span className="ptarea-texto">{t.titulo}</span>
-              <Pildora color={colorContador(diasSinActualizar(t.actualizada))}>
-                {etiquetaDias(diasSinActualizar(t.actualizada))}
-              </Pildora>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  )
-}
-
 // ---------- pestaña de proyecto ----------
 export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
   return (
@@ -236,7 +204,7 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
       <Herramientas proyecto={p} />
       {p.ramas && <EstadoRamas ramas={p.ramas} />}
       <TareasProyecto tareas={tareas} />
-      {pushes.length > 0 && <HistorialPush pushes={pushes} proyectos={proyectos} sinProyecto />}
+      {pushes.length > 0 && <Actividad pushes={pushes} />}
       {p.estructura && <Estructura estructura={p.estructura} />}
       {p.archivosMd && <ReglasContexto archivos={p.archivosMd} />}
     </article>

@@ -18,7 +18,7 @@ const TRAZO = {
 }
 
 // pull request: dos nodos a la izquierda unidos, y un tercero con flecha
-function IconoPush() {
+export function IconoPush() {
   return (
     <svg {...TRAZO}>
       <circle cx="4" cy="3.5" r="1.6" />
@@ -32,7 +32,7 @@ function IconoPush() {
 }
 
 // merge: dos ramas que se unen en un nodo
-function IconoMerge() {
+export function IconoMerge() {
   return (
     <svg {...TRAZO}>
       <circle cx="4" cy="3.5" r="1.6" />
@@ -69,8 +69,7 @@ function AvatarAutor({ cuenta }) {
   )
 }
 
-// `sinProyecto`: dentro de la pestaña de un proyecto no se repite su nombre.
-export default function HistorialPush({ pushes, proyectos, sinProyecto = false }) {
+export default function HistorialPush({ pushes, proyectos }) {
   const proyecto = (id) => proyectos.find((p) => p.id === id)
   const ordenados = [...pushes].sort((a, b) => new Date(b.fecha) - new Date(a.fecha))
 
@@ -94,13 +93,9 @@ export default function HistorialPush({ pushes, proyectos, sinProyecto = false }
                   </span>
                   <span>{ACCIONES[p.accion]}</span>
                   <Pildora color={p.rama === 'main' ? 'var(--main)' : 'var(--test)'}>{p.rama}</Pildora>
-                  {sinProyecto ? (
-                    <span>· {p.cuenta}</span>
-                  ) : (
-                    <span>
-                      · <span className={'nombre-proyecto ' + proyecto(p.proyectoId)?.color}>{proyecto(p.proyectoId)?.nombre}</span> · {p.cuenta}
-                    </span>
-                  )}
+                  <span>
+                    · <span className={'nombre-proyecto ' + proyecto(p.proyectoId)?.color}>{proyecto(p.proyectoId)?.nombre}</span> · {p.cuenta}
+                  </span>
                 </div>
               </div>
               <div className="push-der">
