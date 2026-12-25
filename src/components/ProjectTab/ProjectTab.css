@@ -35,7 +35,7 @@
 
 .proyecto-titulo {
   margin: 0;
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.3;
 }
@@ -52,6 +52,7 @@
 /* ---------- abrir área de trabajo ---------- */
 .area {
   flex: none;
+  align-self: flex-end; /* abajo, a la altura del final de la intro */
   text-align: right;
 }
 
@@ -70,12 +71,6 @@
 .boton-area:disabled {
   cursor: default;
   opacity: 0.5;
-}
-
-.area-nota {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
 }
 
 /* en columnas angostas (vista 1x2) la acción baja y se alinea a la izquierda */
@@ -133,21 +128,52 @@
   white-space: nowrap;
 }
 
-/* logos más grandes: ocupan el panel como las etiquetas */
+/* logos en cuadros pequeños; al pasar el cursor se ensanchan y muestran el nombre */
 .herr-panel .icono-herr {
-  position: relative;
-  width: 60px;
-  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: 50px;
+  height: 38px;
+  padding: 0 12px;
   border-radius: 12px;
+  transition: border-color 0.15s ease;
 }
 .herr-panel .icono-herr svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
+}
+.herr-logo {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
 }
 .herr-panel .icono-herr sup {
-  right: 8px;
-  bottom: 5px;
+  right: -8px;
+  bottom: -5px;
   font-size: 10px;
+}
+.herr-nombre {
+  max-width: 0;
+  margin-left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 12px;
+  opacity: 0;
+  transition: max-width 0.2s ease, margin-left 0.2s ease, opacity 0.2s ease;
+}
+.herr-panel .icono-herr:hover .herr-nombre,
+.herr-panel .icono-herr:focus-visible .herr-nombre {
+  max-width: 220px;
+  margin-left: 10px;
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .herr-nombre {
+    transition: none;
+  }
 }
 
 .enlace-herr {

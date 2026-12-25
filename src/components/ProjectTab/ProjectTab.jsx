@@ -21,8 +21,11 @@ function Herramientas({ proyecto }) {
               const numero = variasCuentas && h.tipo === 'github' ? h.cuenta : null
               const contenido = (
                 <>
-                  <IconoHerramienta tipo={h.tipo} />
-                  {numero && <sup>{numero}</sup>}
+                  <span className="herr-logo">
+                    <IconoHerramienta tipo={h.tipo} />
+                    {numero && <sup>{numero}</sup>}
+                  </span>
+                  <span className="herr-nombre">{tituloHerramienta(h)}</span>
                 </>
               )
               return h.url ? (
@@ -32,13 +35,12 @@ function Herramientas({ proyecto }) {
                   href={h.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  title={tituloHerramienta(h)}
                   aria-label={`${tituloHerramienta(h)} (abre en una pestaña nueva)`}
                 >
                   {contenido}
                 </a>
               ) : (
-                <span className="icono-herr" key={i} title={tituloHerramienta(h)}>
+                <span className="icono-herr" key={i}>
                   {contenido}
                 </span>
               )
@@ -74,10 +76,15 @@ function AbrirArea({ enlaces }) {
 
   return (
     <div className="area">
-      <button type="button" className="boton-area" onClick={abrir} disabled={enlaces.length === 0}>
+      <button
+        type="button"
+        className="boton-area"
+        onClick={abrir}
+        disabled={enlaces.length === 0}
+        title="Abre los links de este proyecto en pestañas nuevas"
+      >
         Abrir área de trabajo ↗
       </button>
-      <p className="area-nota">Abre los links de este proyecto en pestañas nuevas</p>
       {bloqueados.length > 0 && (
         <div className="area-bloqueados" role="status">
           <p>El navegador bloqueó las ventanas emergentes. Ábrelos uno por uno:</p>
