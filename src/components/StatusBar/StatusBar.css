@@ -20,6 +20,10 @@
 
 /* Centro: ocupa el espacio entre "sincronizado" y "cuentas" */
 .estado-centro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   flex: 1;
   min-width: 0;
   text-align: center;
@@ -41,6 +45,8 @@
 }
 
 .actualizar {
+  display: inline-grid;
+  place-items: center;
   border: 0;
   padding: 0;
   background: transparent;
@@ -50,4 +56,68 @@
 
 .actualizar:hover {
   color: var(--text);
+}
+
+/* cuentas: fotos de perfil superpuestas; el nombre sale al pasar el cursor */
+.cuentas-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatares {
+  display: inline-flex;
+}
+.avatar-estado {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  overflow: visible;
+  background: var(--border);
+  color: var(--text);
+  font-size: 10px;
+  outline: 0;
+}
+.avatar-estado + .avatar-estado {
+  margin-left: -6px;
+}
+.avatar-estado img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.avatar-estado:hover,
+.avatar-estado:focus-visible {
+  z-index: 1;
+}
+.avatar-estado::after {
+  content: attr(data-nombre);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(2px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.avatar-estado:hover::after,
+.avatar-estado:focus-visible::after {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar-estado::after {
+    transition: none;
+  }
 }
