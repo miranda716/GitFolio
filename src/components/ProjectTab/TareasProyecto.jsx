@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { colorContador, diasSinActualizar, etiquetaDias, haceTexto } from '../../lib/tiempo.js'
 
 // "hace 35 minutos", "hace 1 hora", "hace 2 días" (cuenta desde que se creó la tarea)
@@ -64,6 +64,7 @@ function fechaNota(fecha) {
 
 function DetalleTarea({ tarea, onCambiar, onCerrar }) {
   const [texto, setTexto] = useState('')
+  const cajaRef = useRef(null)
   const notas = tarea.notas ?? []
 
   function guardar() {
@@ -75,6 +76,7 @@ function DetalleTarea({ tarea, onCambiar, onCerrar }) {
       actualizada: ahora,
     })
     setTexto('')
+    if (cajaRef.current) cajaRef.current.style.height = 'auto'
   }
 
   return (
@@ -100,8 +102,8 @@ function DetalleTarea({ tarea, onCambiar, onCerrar }) {
           <ul className="pnotas-lista">
             {notas.map((n) => (
               <li className="pnota" key={n.id}>
-                <span className="pnota-fecha">{fechaNota(n.fecha)}</span>
                 <span className="pnota-texto">{n.texto}</span>
+                <span className="pnota-fecha">{fechaNota(n.fecha)}</span>
               </li>
             ))}
           </ul>
@@ -110,15 +112,29 @@ function DetalleTarea({ tarea, onCambiar, onCerrar }) {
 
       <div className="peditor">
         <textarea
-          rows={3}
+          ref={cajaRef}
+          rows={1}
           value={texto}
           placeholder="Escribe una nota"
-          onChange={(e) => setTexto(e.target.value)}
-          onKeyDown={(e) => (e.ctrlKey || e.metaKey) && e.key === 'Enter' && guardar()}
+          onChange={(e) => {
+            setTexto(e.target.value)
+            // crece con el texto, como en un chat
+            e.target.style.height = 'auto'
+            e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`
+          }}
+          onKeyDown={(e) => {
+            // Enter guarda, Shift+Enter hace un salto de línea
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.preventDefault()
+              guardar()
+            }
+          }}
           aria-label="Nueva nota"
         />
-        <button type="button" className="pguardar" onClick={guardar}>
-          Guardar
+        <button type="button" className="pguardar" onClick={guardar} title="Guardar" aria-label="Guardar nota">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" />
+          </svg>
         </button>
       </div>
     </div>
@@ -172,9 +188,18 @@ export default function TareasProyecto({ tareas }) {
     <section className="seccion">
       <div className="lista-push ptareas">
         <h2 className="titulo-borde">tareas</h2>
+        <button
+          type="button"
+          className="ptarea-mas"
+          onClick={() => (creando ? cancelar() : setCreando(true))}
+          title={creando ? 'Cancelar' : 'Crear tarea'}
+          aria-label={creando ? 'Cancelar' : 'Crear tarea'}
+        >
+          {creando ? '×' : '+'}
+        </button>
         <div className={`ptareas-cuerpo${tarea ? ' con-detalle' : ''}`}>
           <div className="ptareas-columna">
-            {creando ? (
+            {creando && (
               <div className="ptarea-crear nueva">
                 <input
                   autoFocus
@@ -187,14 +212,7 @@ export default function TareasProyecto({ tareas }) {
                   }}
                   aria-label="Título de la nueva tarea"
                 />
-                <button type="button" className="enlace" onClick={cancelar}>
-                  cancelar
-                </button>
               </div>
-            ) : (
-              <button type="button" className="ptarea-crear" onClick={() => setCreando(true)}>
-                + crear
-              </button>
             )}
 
             {ordenadas.length === 0 && !creando ? (

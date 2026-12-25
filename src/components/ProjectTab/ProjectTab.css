@@ -245,24 +245,36 @@
     align-items: start;
   }
 }
+.ptarea-mas {
+  position: absolute;
+  top: 0;
+  right: 18px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.ptarea-mas:hover {
+  filter: brightness(1.1);
+}
 .ptarea-crear {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   padding: 4px 14px;
-  border: 1px dashed var(--border);
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.ptarea-crear:hover,
-.ptarea-crear.nueva {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 .ptarea-crear.nueva input {
   flex: 1;
@@ -392,6 +404,7 @@
   border-top: 1px solid color-mix(in srgb, var(--azul) 25%, transparent);
 }
 .pnota-fecha {
+  align-self: flex-end;
   color: var(--muted);
   font-size: 11px;
 }
@@ -400,36 +413,42 @@
 }
 .peditor {
   display: flex;
-  flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
+  padding: 5px 5px 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+.peditor:focus-within {
+  border-color: var(--accent);
 }
 .peditor textarea {
-  width: 100%;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  flex: 1;
+  min-width: 0;
+  max-height: 120px;
+  padding: 6px 0;
+  border: 0;
   outline: 0;
   background: transparent;
   color: var(--text);
   font: inherit;
-  resize: vertical;
-}
-.peditor textarea:focus {
-  border-color: var(--accent);
+  line-height: 1.4;
+  resize: none;
 }
 .pguardar {
-  align-self: flex-end;
-  padding: 0 16px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--accent);
-  font: inherit;
-  line-height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--bg);
   cursor: pointer;
 }
 .pguardar:hover {
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  filter: brightness(1.1);
 }
 
 /* ---------- actividad (línea de tiempo main / test) ---------- */
