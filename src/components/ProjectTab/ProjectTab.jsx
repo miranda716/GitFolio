@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
 import Actividad from './Actividad.jsx'
+import LogoLenguaje from './LogoLenguaje.jsx'
 import TareasProyecto from './TareasProyecto.jsx'
 import IconoHerramienta from '../Home/IconoHerramienta.jsx'
-import { tituloHerramienta } from '../../lib/herramientas.js'
+import { NOMBRES, tituloHerramienta } from '../../lib/herramientas.js'
 import { CUENTAS } from '../../data/cuentas.js'
 import './ProjectTab.css'
 
@@ -25,7 +26,7 @@ function Herramientas({ proyecto }) {
                     <IconoHerramienta tipo={h.tipo} />
                     {numero && <sup>{numero}</sup>}
                   </span>
-                  <span className="herr-nombre">{tituloHerramienta(h)}</span>
+                  <span className="herr-nombre">{NOMBRES[h.tipo]}</span>
                 </>
               )
               return h.url ? (
@@ -47,7 +48,11 @@ function Herramientas({ proyecto }) {
             })}
           </div>
           <div className="herramientas-lado">
-            <span className="herramientas-lenguajes">{proyecto.lenguajes.join(' · ')}</span>
+            <span className="herramientas-lenguajes">
+              {proyecto.lenguajes.map((l) => (
+                <LogoLenguaje lenguaje={l} key={l} />
+              ))}
+            </span>
             {/* Sin acción por ahora: se activa en un bloque posterior */}
             <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
               editar enlaces
