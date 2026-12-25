@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import Pildora from '../Home/Pildora.jsx'
 import { colorContador, diasSinActualizar, etiquetaDias, haceTexto } from '../../lib/tiempo.js'
 
 // "hace 35 minutos", "hace 1 hora", "hace 2 días" (cuenta desde que se creó la tarea)
@@ -43,9 +42,9 @@ function TarjetaTarea({ tarea, activa, onElegir }) {
             <IconoReloj />
             {haceDesdeCreacion(tarea.creada)}
           </span>
-          <span className="ptarea-dias">
+          <span className="ptarea-dias" style={{ color: colorContador(dias) }}>
             <IconoCalendario />
-            <Pildora color={colorContador(dias)}>{etiquetaDias(dias)}</Pildora>
+            {etiquetaDias(dias)}
           </span>
         </span>
       </button>
