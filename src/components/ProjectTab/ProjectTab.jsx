@@ -2,7 +2,8 @@ import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
 import Actividad from './Actividad.jsx'
 import TareasProyecto from './TareasProyecto.jsx'
-import { CODIGOS, tituloHerramienta } from '../../lib/herramientas.js'
+import IconoHerramienta from '../Home/IconoHerramienta.jsx'
+import { tituloHerramienta } from '../../lib/herramientas.js'
 import './ProjectTab.css'
 
 function etiquetaCuentas(cuentas) {
@@ -28,7 +29,7 @@ function Herramientas({ proyecto }) {
             const numero = variasCuentas && h.tipo === 'github' ? h.cuenta : null
             const contenido = (
               <>
-                {CODIGOS[h.tipo]}
+                <IconoHerramienta tipo={h.tipo} />
                 {numero && <sup>{numero}</sup>}
               </>
             )
