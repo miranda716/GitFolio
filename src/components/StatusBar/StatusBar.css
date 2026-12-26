@@ -121,3 +121,112 @@
     transition: none;
   }
 }
+
+/* reloj de paletas: blanco con números negros en el tema oscuro (y al revés
+   en el claro) para que se distinga del resto. Cabe en la barra sin subirla. */
+.reloj-paletas {
+  --paleta-fondo: #f4f4f1;
+  --paleta-texto: #131313;
+  --paleta-linea: rgb(0 0 0 / 28%);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+:root[data-tema='claro'] .reloj-paletas {
+  --paleta-fondo: #1c2330;
+  --paleta-texto: #f4f4f1;
+  --paleta-linea: rgb(255 255 255 / 28%);
+}
+.reloj-periodo {
+  margin-right: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.paleta {
+  position: relative;
+  height: 20px;
+  perspective: 120px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+.paleta.una {
+  width: 20px;
+}
+.paleta.dos {
+  width: 26px;
+}
+.paleta::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--paleta-linea);
+  z-index: 3;
+}
+.media {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  overflow: hidden;
+  background: var(--paleta-fondo);
+  color: var(--paleta-texto);
+  backface-visibility: hidden;
+}
+.media > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 20px;
+  line-height: 20px;
+}
+.media.arriba {
+  top: 0;
+  border-radius: 4px 4px 0 0;
+  transform-origin: 50% 100%;
+}
+.media.arriba > span {
+  top: 0;
+}
+.media.abajo {
+  bottom: 0;
+  border-radius: 0 0 4px 4px;
+  transform-origin: 50% 0;
+}
+.media.abajo > span {
+  bottom: 0;
+}
+.media.cae {
+  z-index: 2;
+  animation: paleta-cae 0.28s ease-in forwards;
+}
+.media.sube {
+  z-index: 2;
+  transform: rotateX(90deg);
+  animation: paleta-sube 0.28s ease-out 0.28s forwards;
+}
+@keyframes paleta-cae {
+  to {
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes paleta-sube {
+  to {
+    transform: rotateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .media.cae,
+  .media.sube {
+    animation: none;
+  }
+  .media.cae {
+    display: none;
+  }
+  .media.sube {
+    transform: none;
+  }
+}

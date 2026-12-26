@@ -1,20 +1,71 @@
 import { useEffect, useState } from 'react'
 import { AVATARES, CUENTAS } from '../../data/cuentas.js'
+import { fechaCompleta } from '../../lib/tiempo.js'
 import './StatusBar.css'
 
-function horaActual() {
-  return new Date().toLocaleTimeString('es-CO', {
-    hour: '2-digit',
-    minute: '2-digit',
-    hour12: false,
-  })
+// Una paleta del reloj: al cambiar el valor, la mitad de arriba vieja cae
+// y deja ver la nueva (como un reloj de paletas).
+function Paleta({ valor, ancho }) {
+  const [actual, setActual] = useState(valor)
+  const [anterior, setAnterior] = useState(null)
+
+  useEffect(() => {
+    if (valor === actual) return undefined
+    setAnterior(actual)
+    setActual(valor)
+    const id = setTimeout(() => setAnterior(null), 600)
+    return () => clearTimeout(id)
+  }, [valor])
+
+  return (
+    <span className={`paleta ${ancho}`} aria-hidden="true">
+      <span className="media arriba">
+        <span>{actual}</span>
+      </span>
+      <span className="media abajo">
+        <span>{anterior ?? actual}</span>
+      </span>
+      {anterior !== null && (
+        <>
+          <span className="media arriba cae">
+            <span>{anterior}</span>
+          </span>
+          <span className="media abajo sube">
+            <span>{actual}</span>
+          </span>
+        </>
+      )}
+    </span>
+  )
+}
+
+// Hora en 12 horas, como el reloj de paletas: "5", "11" y "AM"
+function Reloj({ ahora }) {
+  const h24 = ahora.getHours()
+  const hora = String(h24 % 12 || 12)
+  const minutos = String(ahora.getMinutes()).padStart(2, '0')
+  const periodo = h24 < 12 ? 'AM' : 'PM'
+  return (
+    <time
+      className="reloj-paletas"
+      dateTime={ahora.toISOString()}
+      title={fechaCompleta(ahora)}
+      aria-label={`${hora}:${minutos} ${periodo}`}
+    >
+      <span className="reloj-periodo" aria-hidden="true">
+        {periodo}
+      </span>
+      <Paleta valor={hora} ancho="una" />
+      <Paleta valor={minutos} ancho="dos" />
+    </time>
+  )
 }
 
 export default function StatusBar({ ruta }) {
-  const [hora, setHora] = useState(horaActual)
+  const [ahora, setAhora] = useState(() => new Date())
 
   useEffect(() => {
-    const id = setInterval(() => setHora(horaActual()), 1000)
+    const id = setInterval(() => setAhora(new Date()), 1000)
     return () => clearInterval(id)
   }, [])
 
@@ -50,7 +101,7 @@ export default function StatusBar({ ruta }) {
           </span>
           {usuarios.length} cuentas
         </span>
-        <span>{hora}</span>
+        <Reloj ahora={ahora} />
       </div>
     </footer>
   )
