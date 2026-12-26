@@ -121,30 +121,36 @@ function EstadoRamas({ ramas }) {
     <section className="seccion">
       <div className="lista-push ramas-panel">
         <h2 className="titulo-borde">ramas</h2>
-        <div className="ramas-fila">
-          <div className="ramas-linea" role="img" aria-label={`test va ${n} commits adelante de main`}>
-            <div className="rama-carril">
-              <span className="rama-nombre main">main</span>
-              <span className="rama-pista">
-                <i className="rama-punto main" />
-              </span>
-            </div>
-            <div className="rama-carril">
-              <span className="rama-nombre test">test</span>
-              <span className="rama-pista">
-                <i className="rama-punto main" />
-                {Array.from({ length: puntos }, (_, i) => (
-                  <i className="rama-punto test" key={i} />
-                ))}
-                <span className="rama-adelante">
-                  {n === 0 ? 'al día con main' : `+${n} ${n === 1 ? 'commit adelante' : 'commits adelante'}`}
-                </span>
-              </span>
-            </div>
+        <div className="ramas-linea" role="img" aria-label={`test va ${n} commits adelante de main`}>
+          <div className="rama-carril">
+            <span className="rama-nombre main">main</span>
+            <span className="rama-pista">
+              <i className="rama-punto main" />
+            </span>
           </div>
-          <span className={`espejo ${alDia ? 'ok' : 'fallo'}`} title="Espejo de GitLab">
+          <div className="rama-carril">
+            <span className="rama-nombre test">test</span>
+            <span className="rama-pista">
+              <i className="rama-punto main" />
+              {Array.from({ length: puntos }, (_, i) => (
+                <i className={`rama-punto test${i === 0 ? ' primero' : ''}`} key={i} />
+              ))}
+              <span className="rama-adelante">
+                <Pildora color="var(--test)">test</Pildora>
+                <span>{n === 0 ? '=' : `↑${n}`}</span>
+                <Pildora color="var(--main)">main</Pildora>
+              </span>
+            </span>
+          </div>
+        </div>
+        <div className="espejo-fila">
+          <span className="espejo-nombre">
             <IconoHerramienta tipo="gitlab" />
-            <span>{alDia ? 'al día ✓' : 'atrasado ✗'}</span>
+            Espejo de GitLab
+          </span>
+          <span className={`espejo ${alDia ? 'ok' : 'fallo'}`}>
+            <i className="espejo-punto" aria-hidden="true" />
+            {alDia ? 'al día' : 'atrasado'}
           </span>
         </div>
       </div>

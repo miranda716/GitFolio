@@ -248,28 +248,23 @@
 
 /* ---------- test contra main ---------- */
 .ramas-panel {
-  padding: 18px 16px 14px;
-}
-.ramas-fila {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 16px;
+  gap: 14px;
+  padding: 20px 16px 14px;
 }
 .ramas-linea {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
   min-width: 0;
 }
 .rama-carril {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 .rama-nombre {
   width: 36px;
+  flex: none;
   font-size: 12px;
 }
 .rama-nombre.main {
@@ -278,13 +273,15 @@
 .rama-nombre.test {
   color: var(--test);
 }
-/* la línea punteada pasa por detrás de los puntos, como en actividad */
+/* la línea punteada cruza todo el ancho, por detrás de los puntos */
 .rama-pista {
   position: relative;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 22px;
-  min-height: 12px;
+  gap: 30px;
+  min-height: 24px;
 }
 .rama-pista::before {
   content: '';
@@ -292,10 +289,11 @@
   left: 0;
   right: 0;
   top: 50%;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed color-mix(in srgb, var(--text) 25%, transparent);
 }
 .rama-punto {
   position: relative;
+  flex: none;
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -306,32 +304,86 @@
 .rama-punto.test {
   background: var(--test);
 }
+.rama-punto.primero {
+  margin-left: 20px;
+}
 .rama-adelante {
   position: relative;
-  padding-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
   background: var(--bg);
-  color: var(--text);
+  white-space: nowrap;
 }
-.espejo {
+.espejo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.espejo-nombre {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 3px 12px 3px 8px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: var(--surface);
-  font-size: 12px;
+  color: var(--muted);
 }
-.espejo.ok span {
-  color: var(--test);
-}
-.espejo.fallo span {
-  color: var(--error);
-}
-.espejo svg {
+.espejo-nombre svg {
   width: 16px;
   height: 16px;
   display: block;
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+.espejo {
+  --c: var(--test);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px 2px 10px;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+  color: var(--c);
+  font-size: 12px;
+}
+.espejo.fallo {
+  --c: var(--error);
+}
+/* puntito de "en vivo": un aro sale del punto y se desvanece, en bucle */
+.espejo-punto {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.espejo-punto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--c);
+  animation: espejo-vivo 1.8s ease-out infinite;
+}
+.espejo.fallo .espejo-punto::after {
+  animation-duration: 1s;
+}
+@keyframes espejo-vivo {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .espejo-punto::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 /* ---------- estructura ---------- */
