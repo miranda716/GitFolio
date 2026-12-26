@@ -247,25 +247,91 @@
 }
 
 /* ---------- test contra main ---------- */
-.estado-ramas {
-  padding: 12px 18px;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--surface);
+.ramas-panel {
+  padding: 18px 16px 14px;
 }
-.estado-ramas-linea {
-  margin: 0;
+.ramas-fila {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 12px 16px;
 }
-.estado-ramas-linea + .estado-ramas-linea {
-  margin-top: 6px;
-  color: var(--muted);
+.ramas-linea {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
 }
-.rama-texto {
+.rama-carril {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rama-nombre {
+  width: 36px;
+  font-size: 12px;
+}
+.rama-nombre.main {
+  color: var(--main);
+}
+.rama-nombre.test {
   color: var(--test);
+}
+/* la línea punteada pasa por detrás de los puntos, como en actividad */
+.rama-pista {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 12px;
+}
+.rama-pista::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--border);
+}
+.rama-punto {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.rama-punto.main {
+  background: var(--main);
+}
+.rama-punto.test {
+  background: var(--test);
+}
+.rama-adelante {
+  position: relative;
+  padding-left: 6px;
+  background: var(--bg);
+  color: var(--text);
+}
+.espejo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px 3px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12px;
+}
+.espejo.ok span {
+  color: var(--test);
+}
+.espejo.fallo span {
+  color: var(--error);
+}
+.espejo svg {
+  width: 16px;
+  height: 16px;
+  display: block;
 }
 
 /* ---------- estructura ---------- */

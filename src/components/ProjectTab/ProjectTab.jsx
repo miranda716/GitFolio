@@ -116,20 +116,37 @@ function AbrirArea({ enlaces }) {
 function EstadoRamas({ ramas }) {
   const n = ramas.testAdelante
   const alDia = ramas.espejo === 'al dia'
+  const puntos = Math.min(n, 5)
   return (
     <section className="seccion">
-      <div className="estado-ramas">
-        <p className="estado-ramas-linea">
-          <Pildora color="var(--test)">test</Pildora>{' '}
-          {n === 0 ? 'está al día con' : `va ${n} ${n === 1 ? 'commit' : 'commits'} adelante de`}{' '}
-          <Pildora color="var(--main)">main</Pildora>
-        </p>
-        <p className="estado-ramas-linea">
-          Espejo GitLab → <span className="rama-texto">test</span>:{' '}
-          <span className={alDia ? 'check ok' : 'check fallo'}>
-            {alDia ? 'al día ✓' : 'atrasado ✗'}
+      <div className="lista-push ramas-panel">
+        <h2 className="titulo-borde">ramas</h2>
+        <div className="ramas-fila">
+          <div className="ramas-linea" role="img" aria-label={`test va ${n} commits adelante de main`}>
+            <div className="rama-carril">
+              <span className="rama-nombre main">main</span>
+              <span className="rama-pista">
+                <i className="rama-punto main" />
+              </span>
+            </div>
+            <div className="rama-carril">
+              <span className="rama-nombre test">test</span>
+              <span className="rama-pista">
+                <i className="rama-punto main" />
+                {Array.from({ length: puntos }, (_, i) => (
+                  <i className="rama-punto test" key={i} />
+                ))}
+                <span className="rama-adelante">
+                  {n === 0 ? 'al día con main' : `+${n} ${n === 1 ? 'commit adelante' : 'commits adelante'}`}
+                </span>
+              </span>
+            </div>
+          </div>
+          <span className={`espejo ${alDia ? 'ok' : 'fallo'}`} title="Espejo de GitLab">
+            <IconoHerramienta tipo="gitlab" />
+            <span>{alDia ? 'al día ✓' : 'atrasado ✗'}</span>
           </span>
-        </p>
+        </div>
       </div>
     </section>
   )
