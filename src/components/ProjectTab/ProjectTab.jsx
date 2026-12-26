@@ -159,37 +159,95 @@ function EstadoRamas({ ramas }) {
 }
 
 // ---------- estructura (solo visual y de lectura) ----------
-function Nodo({ nodo }) {
-  if (nodo.tipo === 'archivo') {
-    return <li className="nodo archivo">{nodo.nombre}</li>
-  }
-  // Carpeta vacía en los datos de ejemplo: se muestra sin desplegar
-  if (nodo.hijos.length === 0) {
-    return <li className="nodo carpeta vacia">{nodo.nombre}/</li>
-  }
+function IconoCarpeta() {
   return (
-    <li className="nodo">
-      <details>
-        <summary className="carpeta">{nodo.nombre}/</summary>
-        <ul className="arbol">
-          {nodo.hijos.map((h) => (
-            <Nodo nodo={h} key={h.nombre} />
-          ))}
-        </ul>
-      </details>
-    </li>
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round">
+      <path d="M2 4.5A1.5 1.5 0 0 1 3.5 3h2.6l1.4 1.5h5A1.5 1.5 0 0 1 14 6v5.5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 11.5z" />
+    </svg>
   )
 }
 
-function Estructura({ estructura }) {
+// El icono del archivo cambia según su tipo
+function IconoArchivo({ nombre }) {
+  const ext = nombre.includes('.') ? nombre.split('.').pop().toLowerCase() : ''
+  const trazo = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }
+  let dibujo = <path d="M5.5 6.5 3.5 8l2 1.5M10.5 6.5l2 1.5-2 1.5M8.8 5.5l-1.6 5" />
+  if (ext === 'json' || ext === 'jsonc') dibujo = <path d="M6 3.5c-1.2 0-1.5.7-1.5 1.5v1c0 .8-.5 1.5-1.5 2 1 .5 1.5 1.200 1.5 2v1c0 .8.3 1.500 1.500 1.500M10 3.5c1.200 0 1.500.7 1.500 1.500v1c0 .8.5 1.500 1.500 2-1 .5-1.500 1.200-1.500 2v1c0 .8-.3 1.500-1.500 1.500" />
+  if (ext === 'md') dibujo = <path d="M3 11V5l2.500 3L8 5v6M10.500 8.500 12.500 11l2-2.500M12.500 5v6" />
+  if (['jpg', 'jpeg', 'png', 'svg', 'webp'].includes(ext))
+    dibujo = (
+      <>
+        <rect x="2.500" y="3" width="11" height="10" rx="2" />
+        <path d="m3 11 3-3 2.500 2.500L10.500 9 13 11.500M10.500 6h.01" />
+      </>
+    )
+  return (
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" {...trazo}>
+      {dibujo}
+    </svg>
+  )
+}
+
+// Explorador por niveles: se entra a una carpeta y arriba queda el camino.
+function Estructura({ estructura, raiz }) {
+  const [ruta, setRuta] = useState([])
+
+  // Carpeta actual: se baja por la ruta desde la raíz
+  let nivel = estructura
+  for (const nombre of ruta) {
+    nivel = nivel.find((n) => n.tipo === 'carpeta' && n.nombre === nombre)?.hijos ?? []
+  }
+  const carpetas = nivel.filter((n) => n.tipo === 'carpeta')
+  const archivos = nivel.filter((n) => n.tipo === 'archivo')
+
   return (
     <section className="seccion">
-      <h2 className="titulo-seccion">estructura</h2>
-      <ul className="arbol raiz">
-        {estructura.map((n) => (
-          <Nodo nodo={n} key={n.nombre} />
-        ))}
-      </ul>
+      <div className="lista-push estructura-panel">
+        <h2 className="titulo-borde">estructura</h2>
+        <nav className="migas" aria-label="Camino de la carpeta">
+          <button type="button" className="miga" onClick={() => setRuta([])} disabled={ruta.length === 0}>
+            {raiz}
+          </button>
+          {ruta.map((nombre, i) => (
+            <span className="miga-par" key={`${i}-${nombre}`}>
+              <span aria-hidden="true">›</span>
+              <button
+                type="button"
+                className="miga"
+                onClick={() => setRuta(ruta.slice(0, i + 1))}
+                disabled={i === ruta.length - 1}
+              >
+                {nombre}
+              </button>
+            </span>
+          ))}
+          {ruta.length > 0 && (
+            <button type="button" className="subir" onClick={() => setRuta(ruta.slice(0, -1))}>
+              ↑ subir
+            </button>
+          )}
+        </nav>
+        <ul className="explorador" key={ruta.join('/')}>
+          {carpetas.map((c) => (
+            <li key={c.nombre}>
+              <button type="button" className="fila-exp carpeta" onClick={() => setRuta([...ruta, c.nombre])}>
+                <IconoCarpeta />
+                <span className="exp-nombre">{c.nombre}</span>
+                <span className="exp-flecha" aria-hidden="true">
+                  ›
+                </span>
+              </button>
+            </li>
+          ))}
+          {archivos.map((a) => (
+            <li className="fila-exp archivo" key={a.nombre}>
+              <IconoArchivo nombre={a.nombre} />
+              <span className="exp-nombre">{a.nombre}</span>
+            </li>
+          ))}
+          {nivel.length === 0 && <li className="exp-vacia">Carpeta vacía en los datos de ejemplo.</li>}
+        </ul>
+      </div>
     </section>
   )
 }
@@ -248,7 +306,7 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
       {p.ramas && <EstadoRamas ramas={p.ramas} />}
       <TareasProyecto tareas={tareas} />
       {pushes.length > 0 && <Actividad pushes={pushes} />}
-      {p.estructura && <Estructura estructura={p.estructura} />}
+      {p.estructura && <Estructura estructura={p.estructura} raiz={p.id} />}
       {p.archivosMd && <ReglasContexto archivos={p.archivosMd} />}
     </article>
   )

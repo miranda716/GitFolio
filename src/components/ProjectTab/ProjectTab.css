@@ -387,51 +387,112 @@
   }
 }
 
-/* ---------- estructura ---------- */
-.arbol {
+/* ---------- estructura (explorador por niveles) ---------- */
+.estructura-panel {
+  gap: 8px;
+  padding: 20px 12px 12px;
+}
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.miga-par {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.miga {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.miga:disabled {
+  cursor: default;
+}
+.miga:not(:disabled):hover {
+  color: var(--accent);
+}
+.subir {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.subir:hover {
+  color: var(--accent);
+}
+.explorador {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: entra-nivel 0.18s ease-out;
 }
-.arbol.raiz {
-  padding: 2px 0;
+@keyframes entra-nivel {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
 }
-.arbol .arbol {
-  margin-left: 14px;
-  padding-left: 10px;
-  border-left: 1px solid var(--border);
+@media (prefers-reduced-motion: reduce) {
+  .explorador {
+    animation: none;
+  }
 }
-
-.nodo {
-  line-height: 1.9;
-}
-.nodo.archivo {
-  padding-left: 16px;
+.fila-exp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
   color: var(--text);
+  font: inherit;
+  text-align: left;
 }
-.nodo.carpeta.vacia {
-  padding-left: 16px;
-  color: var(--muted);
+.fila-exp svg {
+  flex: none;
 }
-
-.nodo summary {
-  list-style: none;
+.fila-exp.carpeta {
   cursor: pointer;
+}
+.fila-exp.carpeta svg {
+  color: var(--accent);
+}
+.fila-exp.carpeta:hover {
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.fila-exp.archivo {
   color: var(--muted);
 }
-.nodo summary::-webkit-details-marker {
-  display: none;
+.exp-nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.nodo summary::before {
-  content: '▸';
-  display: inline-block;
-  width: 16px;
+.exp-flecha {
+  color: var(--muted);
 }
-.nodo details[open] > summary::before {
-  content: '▾';
-}
-.nodo summary:hover {
-  color: var(--text);
+.exp-vacia {
+  padding: 4px 6px;
+  color: var(--muted);
 }
 
 /* ---------- reglas y contexto ---------- */
