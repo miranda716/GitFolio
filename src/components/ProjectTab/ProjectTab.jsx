@@ -188,65 +188,68 @@ function IconoArchivo({ nombre }) {
   )
 }
 
-// Explorador por niveles: se entra a una carpeta y arriba queda el camino.
-function Estructura({ estructura, raiz }) {
-  const [ruta, setRuta] = useState([])
+// Una fila del árbol: las carpetas se abren y cierran; los archivos solo se leen.
+function Nodo({ nodo }) {
+  const [abierta, setAbierta] = useState(false)
 
-  // Carpeta actual: se baja por la ruta desde la raíz
-  let nivel = estructura
-  for (const nombre of ruta) {
-    nivel = nivel.find((n) => n.tipo === 'carpeta' && n.nombre === nombre)?.hijos ?? []
+  if (nodo.tipo === 'archivo') {
+    return (
+      <li className="fila-exp archivo">
+        <span className="exp-flecha" />
+        <IconoArchivo nombre={nodo.nombre} />
+        <span className="exp-nombre">{nodo.nombre}</span>
+      </li>
+    )
   }
-  const carpetas = nivel.filter((n) => n.tipo === 'carpeta')
-  const archivos = nivel.filter((n) => n.tipo === 'archivo')
 
+  // Carpeta vacía en los datos de ejemplo: se muestra sin flecha
+  if (nodo.hijos.length === 0) {
+    return (
+      <li className="fila-exp carpeta vacia">
+        <span className="exp-flecha" />
+        <IconoCarpeta />
+        <span className="exp-nombre">{nodo.nombre}</span>
+      </li>
+    )
+  }
+
+  return (
+    <li>
+      <button
+        type="button"
+        className="fila-exp carpeta"
+        onClick={() => setAbierta(!abierta)}
+        aria-expanded={abierta}
+      >
+        <span className="exp-flecha" aria-hidden="true">
+          {abierta ? '▾' : '▸'}
+        </span>
+        <IconoCarpeta />
+        <span className="exp-nombre">{nodo.nombre}</span>
+      </button>
+      {abierta && <Hijos nodos={nodo.hijos} anidado />}
+    </li>
+  )
+}
+
+// Las carpetas van primero y los archivos después
+function Hijos({ nodos, anidado = false }) {
+  const orden = [...nodos.filter((n) => n.tipo === 'carpeta'), ...nodos.filter((n) => n.tipo === 'archivo')]
+  return (
+    <ul className={`explorador${anidado ? ' anidado' : ''}`}>
+      {orden.map((n) => (
+        <Nodo nodo={n} key={n.nombre} />
+      ))}
+    </ul>
+  )
+}
+
+function Estructura({ estructura }) {
   return (
     <section className="seccion">
       <div className="lista-push estructura-panel">
         <h2 className="titulo-borde">estructura</h2>
-        <nav className="migas" aria-label="Camino de la carpeta">
-          <button type="button" className="miga" onClick={() => setRuta([])} disabled={ruta.length === 0}>
-            {raiz}
-          </button>
-          {ruta.map((nombre, i) => (
-            <span className="miga-par" key={`${i}-${nombre}`}>
-              <span aria-hidden="true">›</span>
-              <button
-                type="button"
-                className="miga"
-                onClick={() => setRuta(ruta.slice(0, i + 1))}
-                disabled={i === ruta.length - 1}
-              >
-                {nombre}
-              </button>
-            </span>
-          ))}
-          {ruta.length > 0 && (
-            <button type="button" className="subir" onClick={() => setRuta(ruta.slice(0, -1))}>
-              ↑ subir
-            </button>
-          )}
-        </nav>
-        <ul className="explorador" key={ruta.join('/')}>
-          {carpetas.map((c) => (
-            <li key={c.nombre}>
-              <button type="button" className="fila-exp carpeta" onClick={() => setRuta([...ruta, c.nombre])}>
-                <IconoCarpeta />
-                <span className="exp-nombre">{c.nombre}</span>
-                <span className="exp-flecha" aria-hidden="true">
-                  ›
-                </span>
-              </button>
-            </li>
-          ))}
-          {archivos.map((a) => (
-            <li className="fila-exp archivo" key={a.nombre}>
-              <IconoArchivo nombre={a.nombre} />
-              <span className="exp-nombre">{a.nombre}</span>
-            </li>
-          ))}
-          {nivel.length === 0 && <li className="exp-vacia">Carpeta vacía en los datos de ejemplo.</li>}
-        </ul>
+        <Hijos nodos={estructura} />
       </div>
     </section>
   )
@@ -306,7 +309,7 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
       {p.ramas && <EstadoRamas ramas={p.ramas} />}
       <TareasProyecto tareas={tareas} />
       {pushes.length > 0 && <Actividad pushes={pushes} />}
-      {p.estructura && <Estructura estructura={p.estructura} raiz={p.id} />}
+      {p.estructura && <Estructura estructura={p.estructura} />}
       {p.archivosMd && <ReglasContexto archivos={p.archivosMd} />}
     </article>
   )

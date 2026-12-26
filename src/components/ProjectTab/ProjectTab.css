@@ -387,50 +387,10 @@
   }
 }
 
-/* ---------- estructura (explorador por niveles) ---------- */
+/* ---------- estructura (árbol con iconos) ---------- */
 .estructura-panel {
-  gap: 8px;
+  gap: 0;
   padding: 20px 12px 12px;
-}
-.migas {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  padding: 0 6px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.miga-par {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.miga {
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
-}
-.miga:disabled {
-  cursor: default;
-}
-.miga:not(:disabled):hover {
-  color: var(--accent);
-}
-.subir {
-  margin-left: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  cursor: pointer;
-}
-.subir:hover {
-  color: var(--accent);
 }
 .explorador {
   margin: 0;
@@ -439,23 +399,17 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  animation: entra-nivel 0.18s ease-out;
 }
-@keyframes entra-nivel {
-  from {
-    opacity: 0;
-    transform: translateX(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .explorador {
-    animation: none;
-  }
+/* guía vertical al abrir una carpeta */
+.explorador.anidado {
+  margin: 2px 0 2px 18px;
+  padding-left: 6px;
+  border-left: 1px solid var(--border);
 }
 .fila-exp {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
   padding: 4px 6px;
   border: 0;
@@ -468,17 +422,26 @@
 .fila-exp svg {
   flex: none;
 }
-.fila-exp.carpeta {
-  cursor: pointer;
-}
 .fila-exp.carpeta svg {
   color: var(--accent);
 }
-.fila-exp.carpeta:hover {
+button.fila-exp.carpeta {
+  cursor: pointer;
+}
+button.fila-exp.carpeta:hover {
   background: color-mix(in srgb, var(--text) 7%, transparent);
+}
+.fila-exp.carpeta.vacia {
+  color: var(--muted);
 }
 .fila-exp.archivo {
   color: var(--muted);
+}
+.exp-flecha {
+  flex: none;
+  width: 12px;
+  color: var(--muted);
+  font-size: 11px;
 }
 .exp-nombre {
   flex: 1;
@@ -486,13 +449,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.exp-flecha {
-  color: var(--muted);
-}
-.exp-vacia {
-  padding: 4px 6px;
-  color: var(--muted);
 }
 
 /* ---------- reglas y contexto ---------- */
