@@ -312,7 +312,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 0 6px;
+  margin-left: auto; /* al extremo derecho, justo arriba de "al día" */
+  padding: 0 0 0 10px;
   background: var(--bg);
   white-space: nowrap;
 }
