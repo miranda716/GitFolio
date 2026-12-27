@@ -171,6 +171,16 @@
   border-radius: 12px;
   transition: border-color 0.15s ease;
 }
+/* el cuadro es oscuro fijo en los dos temas: el logo y el nombre siempre en blanco,
+   y el ámbar del tema oscuro al pasar el cursor */
+.herr-panel .icono-herr {
+  color: #fff;
+}
+.herr-panel .enlace-herr:hover,
+.herr-panel .enlace-herr:focus-visible {
+  border-color: #e3a82f;
+  color: #e3a82f;
+}
 .herr-panel .icono-herr svg {
   width: 22px;
   height: 22px;
