@@ -847,3 +847,52 @@ button.fila-exp.carpeta:hover {
   font-size: 12px;
   white-space: nowrap;
 }
+
+/* ---------- tema claro: títulos y botones en rosa → morado, título con mayúscula inicial ---------- */
+:root[data-tema='claro'] .proyecto-tab {
+  --rosa: #dd0674;
+  --rosa-borde: #f8cce3;
+  --rosa-fondo: #fdf2f8;
+  --degradado-rosa: linear-gradient(90deg, #d90878, #7235cf);
+}
+/* el texto lleva el degradado; debajo queda el fondo que corta la línea del borde */
+:root[data-tema='claro'] .proyecto-tab .titulo-borde {
+  background-image: var(--degradado-rosa), linear-gradient(var(--bg), var(--bg));
+  background-origin: content-box, border-box;
+  background-clip: text, border-box;
+  -webkit-background-clip: text, border-box;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+:root[data-tema='claro'] .proyecto-tab .titulo-borde::first-letter {
+  text-transform: uppercase;
+}
+:root[data-tema='claro'] .boton-area {
+  border-color: var(--rosa-borde);
+  background: var(--rosa-fondo);
+  color: var(--rosa);
+}
+:root[data-tema='claro'] .boton-area span {
+  background-image: var(--degradado-rosa);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+:root[data-tema='claro'] .boton-area:hover:not(:disabled),
+:root[data-tema='claro'] .boton-area:focus-visible:not(:disabled) {
+  border-color: transparent;
+  background: var(--degradado-rosa);
+  color: #fff;
+}
+:root[data-tema='claro'] .boton-area:hover:not(:disabled) span,
+:root[data-tema='claro'] .boton-area:focus-visible:not(:disabled) span {
+  background-image: none;
+  -webkit-text-fill-color: #fff;
+}
+:root[data-tema='claro'] .boton-area::after {
+  border-color: var(--rosa);
+}
+:root[data-tema='claro'] .ptarea-mas {
+  background: var(--rosa);
+  color: #fff;
+}
