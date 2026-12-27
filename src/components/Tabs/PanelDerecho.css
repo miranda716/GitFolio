@@ -88,6 +88,8 @@
   color: var(--muted);
 }
 .pestana.azul { --c: var(--azul); }   /* GitFolio */
+.pestana.archivo { --c: #d9cfb4; } /* archivos: icono de documento color papel, no punto */
+:root[data-tema='claro'] .pestana.archivo { --c: #7a6a45; }
 .pestana.rojo { --c: var(--rojo); }   /* Portafolio */
 
 .pestana:hover {
@@ -121,6 +123,15 @@
   height: 8px;
   border-radius: 50%;
   background: var(--c);
+}
+
+.pestana-doc {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.pestana.activa .pestana-doc {
+  color: var(--c);
 }
 
 /* la X se ve siempre, también en las pestañas que no están activas */

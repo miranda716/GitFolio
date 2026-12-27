@@ -5,6 +5,7 @@ import './Split.css'
 const MIN = 25
 const MAX = 75
 const PASO = 2
+const ANCHO_1X2 = 25
 
 function IconoOcultar() {
   return (
@@ -15,9 +16,14 @@ function IconoOcultar() {
   )
 }
 
-export default function Split({ izquierda, derecha }) {
+// `dividida` (vista 1x2): el panel izquierdo se recoge a su propio ancho (25 %).
+// El ancho de la vista 1x1 se guarda aparte: al volver recupera el mismo.
+export default function Split({ izquierda, derecha, dividida = false }) {
   const contenedor = useRef(null)
-  const [pct, setPct] = useState(34)
+  const [pct1x1, setPct1x1] = useState(34)
+  const [pct1x2, setPct1x2] = useState(ANCHO_1X2)
+  const pct = dividida ? pct1x2 : pct1x1
+  const setPct = dividida ? setPct1x2 : setPct1x1
   const [oculto, setOculto] = useState(false)
   const [ampliado, setAmpliado] = useState(false)
   const [arrastrando, setArrastrando] = useState(false)
