@@ -452,6 +452,16 @@ button.fila-exp.carpeta:hover {
 }
 
 /* ---------- reglas y contexto ---------- */
+.md-panel {
+  padding: 20px 12px 12px;
+}
+.md-panel .ptarea-mas:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.md-panel .ptarea-mas:disabled:hover {
+  filter: none;
+}
 .lista-md {
   margin: 0;
   padding: 0;
@@ -465,12 +475,46 @@ button.fila-exp.carpeta:hover {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
 }
 .md-nombre {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  color: var(--muted);
+}
+.md-nombre svg {
+  flex: none;
+}
+.md-texto {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: var(--text);
+}
+.md-ver {
+  flex: none;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  line-height: 22px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.fila-md:hover .md-ver,
+.md-ver:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
 }
 
 /* ---------- tareas del proyecto ---------- */

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Desplazable from '../Desplazable/Desplazable.jsx'
 import ProjectTab from '../ProjectTab/ProjectTab.jsx'
+import VisorArchivo, { IconoMarkdown } from '../Visor/VisorArchivo.jsx'
+import { analizarId } from '../../lib/pestanas.js'
 import './PanelDerecho.css'
 
 const ICONO = {
@@ -54,6 +56,7 @@ export default function PanelDerecho({
   onActivar,
   onCerrar,
   onMover,
+  onAbrirArchivo,
   pushes,
   tareas,
 }) {
@@ -61,7 +64,11 @@ export default function PanelDerecho({
   const [arrastrada, setArrastrada] = useState(null)
   const [sobre, setSobre] = useState(null)
 
-  const proyecto = (id) => proyectos.find((p) => p.id === id)
+  // Cada pestaña es un proyecto o un archivo de un proyecto
+  const resolver = (id) => {
+    const info = analizarId(id)
+    return { ...info, proyecto: proyectos.find((p) => p.id === info.proyectoId) }
+  }
   const dividida = vista === '1x2'
 
   // Proyectos a la vista: en 1x1 solo la activa; en 1x2 la pestaña 1 (fija) y la columna 2
@@ -86,16 +93,17 @@ export default function PanelDerecho({
       <header className="barra-pestanas">
         <div className="pestanas-zona">
           {abiertas.length > 0 && (
-            <div className="pestanas" role="tablist" aria-label="Proyectos abiertos">
+            <div className="pestanas" role="tablist" aria-label="Pestañas abiertas">
               {abiertas.map((id) => {
-                const p = proyecto(id)
+                const { tipo, proyecto: p, nombre: archivo } = resolver(id)
+                const etiqueta = tipo === 'archivo' ? archivo : p.nombre
                 const esActiva = aLaVista(id)
                 // en 1x2 la pestaña 1 es fija: no se arrastra ni recibe otra encima
                 const fija = dividida && abiertas[0] === id
                 return (
                   <div
                     className={
-                      'pestana ' + p.color + (esActiva ? ' activa' : '') +
+                      'pestana ' + (tipo === 'archivo' ? 'archivo' : p.color) + (esActiva ? ' activa' : '') +
                       (arrastrada === id ? ' arrastrada' : '') + ladoDestino(id)
                     }
                     key={id}
@@ -128,15 +136,21 @@ export default function PanelDerecho({
                       className="pestana-boton"
                       onClick={() => onActivar(id)}
                     >
-                      <span className="pestana-icono" aria-hidden="true" />
-                      <span className="pestana-nombre">{p.nombre}</span>
+                      {tipo === 'archivo' ? (
+                        <span className="pestana-doc" aria-hidden="true">
+                          <IconoMarkdown tamano={15} />
+                        </span>
+                      ) : (
+                        <span className="pestana-icono" aria-hidden="true" />
+                      )}
+                      <span className="pestana-nombre">{etiqueta}</span>
                     </button>
                     <button
                       type="button"
                       className="pestana-cerrar"
                       onClick={() => onCerrar(id)}
-                      title={`Cerrar ${p.nombre}`}
-                      aria-label={`Cerrar ${p.nombre}`}
+                      title={`Cerrar ${etiqueta}`}
+                      aria-label={`Cerrar ${etiqueta}`}
                     />
                   </div>
                 )
@@ -182,7 +196,7 @@ export default function PanelDerecho({
       {abiertas.length > 0 ? (
         <div className="columnas">
           {columnas.map((id, n) => {
-            const p = id ? proyecto(id) : null
+            const { tipo, proyecto: p, nombre: archivo } = id ? resolver(id) : {}
             if (!p) {
               return (
                 <div className="columna vacio" key={`vacia-${n}`}>
@@ -199,12 +213,17 @@ export default function PanelDerecho({
                 aria-labelledby={`pestana-${id}`}
                 key={id}
               >
-                <ProjectTab
-                  proyecto={p}
-                  proyectos={proyectos}
-                  pushes={pushes.filter((x) => x.proyectoId === id)}
-                  tareas={tareas.filter((t) => t.proyectoId === id)}
-                />
+                {tipo === 'archivo' ? (
+                  <VisorArchivo proyecto={p} nombre={archivo} />
+                ) : (
+                  <ProjectTab
+                    proyecto={p}
+                    proyectos={proyectos}
+                    pushes={pushes.filter((x) => x.proyectoId === id)}
+                    tareas={tareas.filter((t) => t.proyectoId === id)}
+                    onAbrirArchivo={(nombre) => onAbrirArchivo(id, nombre)}
+                  />
+                )}
               </Desplazable>
             )
           })}

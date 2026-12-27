@@ -1,0 +1,139 @@
+.visor {
+  padding: 18px 20px 28px;
+}
+
+/* El documento se ve como una hoja de papel: fondo crema y letras oscuras,
+   con letra de texto normal (no la de terminal), igual en tema oscuro y claro.
+   Así no se confunde con las secciones del proyecto. */
+.visor-panel {
+  --papel: #f3efe6;
+  --papel-cabecera: #e8e2d3;
+  --papel-linea: #cfc7b3;
+  --papel-texto: #26241f;
+  --papel-suave: #6b6556;
+  --papel-azul: #1d3557;
+  --papel-rojo: #7a3b1d;
+  --papel-codigo: #e3dcc9;
+  border: 1px solid var(--papel-linea);
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--papel-texto);
+  overflow: hidden;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+.visor-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-bottom: 1px solid var(--papel-linea);
+  background: var(--papel-cabecera);
+  color: var(--papel-suave);
+  font-size: 12px;
+}
+.visor-nombre {
+  color: var(--papel-texto);
+}
+.visor-de {
+  color: var(--papel-suave);
+}
+.visor-copiar {
+  margin-left: auto;
+  color: var(--papel-suave);
+  font: inherit;
+}
+.visor-copiar:hover:not(:disabled) {
+  color: var(--papel-azul);
+}
+.visor-vacio {
+  margin: 0;
+  padding: 16px 22px;
+  color: var(--papel-suave);
+}
+
+/* el texto se lee en un ancho cómodo, no ocupa todo el panel */
+.visor-cuerpo {
+  max-width: 76ch;
+  padding: 22px 28px 28px;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+.visor-cuerpo > :first-child {
+  margin-top: 0;
+}
+.visor-cuerpo h1,
+.visor-cuerpo h2,
+.visor-cuerpo h3 {
+  margin: 26px 0 8px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.visor-cuerpo h1 {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--papel-linea);
+  font-size: 24px;
+  color: var(--papel-azul);
+}
+.visor-cuerpo h2 {
+  font-size: 18px;
+  color: var(--papel-rojo);
+}
+.visor-cuerpo h3 {
+  font-size: 15px;
+  color: var(--papel-azul);
+}
+.visor-cuerpo p {
+  margin: 0 0 12px;
+}
+.visor-cuerpo ul,
+.visor-cuerpo ol {
+  margin: 0 0 12px;
+  padding-left: 24px;
+}
+.visor-cuerpo li > ul,
+.visor-cuerpo li > ol {
+  margin: 2px 0;
+}
+.visor-cuerpo li {
+  margin: 3px 0;
+}
+.visor-cuerpo strong {
+  font-weight: 600;
+}
+.visor-cuerpo code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--papel-codigo);
+  color: #4a3d1f;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.visor-cuerpo pre {
+  margin: 4px 0 14px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--papel-linea);
+  border-radius: 8px;
+  background: #ebe5d4;
+}
+.visor-cuerpo pre code {
+  padding: 0;
+  background: transparent;
+  white-space: pre;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.visor-cuerpo blockquote {
+  margin: 0 0 14px;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--papel-azul);
+  color: var(--papel-suave);
+}
+.visor-cuerpo a {
+  color: var(--papel-azul);
+}
+.visor-cuerpo hr {
+  margin: 18px 0;
+  border: 0;
+  border-top: 1px solid var(--papel-linea);
+}

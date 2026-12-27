@@ -2,6 +2,7 @@ import { useState } from 'react'
 import Pildora from '../Home/Pildora.jsx'
 import Actividad from './Actividad.jsx'
 import LogoLenguaje from './LogoLenguaje.jsx'
+import { IconoMarkdown } from '../Visor/VisorArchivo.jsx'
 import TareasProyecto from './TareasProyecto.jsx'
 import IconoHerramienta from '../Home/IconoHerramienta.jsx'
 import { NOMBRES, tituloHerramienta } from '../../lib/herramientas.js'
@@ -256,34 +257,35 @@ function Estructura({ estructura }) {
 }
 
 // ---------- reglas y contexto ----------
-function ReglasContexto({ archivos }) {
+function ReglasContexto({ archivos, onAbrirArchivo }) {
   return (
     <section className="seccion">
-      <div className="titulo-fila">
-        <h2 className="titulo-seccion">reglas y contexto</h2>
-        {/* Sin acción por ahora */}
-        <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
-          + agregar .md
+      <div className="lista-push md-panel">
+        <h2 className="titulo-borde">reglas y contexto</h2>
+        {/* Sin acción por ahora: agregar archivos llega en un bloque posterior */}
+        <button type="button" className="ptarea-mas" disabled title="Llega en un bloque posterior" aria-label="Agregar archivo .md">
+          +
         </button>
+        <ul className="lista-md">
+          {archivos.map((a) => (
+            <li className="fila-md" key={a.nombre}>
+              <span className="md-nombre">
+                <IconoMarkdown />
+                <span className="md-texto">{a.nombre}</span>
+              </span>
+              <button type="button" className="md-ver" onClick={() => onAbrirArchivo(a.nombre)}>
+                ver
+              </button>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="lista-md">
-        {archivos.map((a) => (
-          <li className="fila-md" key={a.nombre}>
-            <span className="md-nombre">
-              <span aria-hidden="true">▫</span> {a.nombre}
-            </span>
-            <button type="button" className="enlace" disabled title="Llega en un bloque posterior">
-              ver
-            </button>
-          </li>
-        ))}
-      </ul>
     </section>
   )
 }
 
 // ---------- pestaña de proyecto ----------
-export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
+export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas, onAbrirArchivo }) {
   return (
     <article className="proyecto-tab">
       <header className="proyecto-cabecera">
@@ -310,7 +312,7 @@ export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas }) {
       <TareasProyecto tareas={tareas} />
       {pushes.length > 0 && <Actividad pushes={pushes} />}
       {p.estructura && <Estructura estructura={p.estructura} />}
-      {p.archivosMd && <ReglasContexto archivos={p.archivosMd} />}
+      {p.archivosMd && <ReglasContexto archivos={p.archivosMd} onAbrirArchivo={onAbrirArchivo} />}
     </article>
   )
 }
