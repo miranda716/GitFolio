@@ -137,10 +137,71 @@
   --paleta-texto: #f4f4f1;
   --paleta-linea: rgb(255 255 255 / 28%);
 }
-.reloj-periodo {
-  margin-right: 3px;
-  color: var(--muted);
-  font-size: 10px;
+.sol-luna {
+  --sol: #f5b83d;
+  --luna: #b8c4ff;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+}
+:root[data-tema='claro'] .sol-luna {
+  --sol: #d98a00;
+  --luna: #5b6bb0;
+}
+.sol-luna svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.sol-luna .sol {
+  color: var(--sol);
+}
+.sol-luna .luna {
+  color: var(--luna);
+}
+.sol-luna.dia .luna {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.4);
+}
+.sol-luna.noche .sol {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.4);
+}
+.rayos {
+  transform-origin: 12px 12px;
+  animation: rayos-giran 14s linear infinite;
+}
+@keyframes rayos-giran {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.estrella {
+  animation: estrella-titila 1.8s ease-in-out infinite;
+}
+.estrella.e2 {
+  animation-delay: 0.7s;
+}
+@keyframes estrella-titila {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rayos,
+  .estrella {
+    animation: none;
+  }
+  .sol-luna svg {
+    transition: none;
+  }
 }
 .paleta {
   position: relative;

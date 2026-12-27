@@ -39,6 +39,26 @@ function Paleta({ valor, ancho }) {
   )
 }
 
+// Sol (AM) o luna (PM): los rayos del sol giran despacio y las estrellitas de
+// la luna titilan. Al cambiar de turno uno se desvanece y entra el otro.
+function SolLuna({ dia }) {
+  return (
+    <span className={`sol-luna ${dia ? 'dia' : 'noche'}`} aria-hidden="true">
+      <svg className="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+        <g className="rayos">
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
+        </g>
+      </svg>
+      <svg className="luna" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" />
+        <circle className="estrella" cx="17.5" cy="5.5" r="1.2" />
+        <circle className="estrella e2" cx="21" cy="10" r="0.9" />
+      </svg>
+    </span>
+  )
+}
+
 // Hora en 12 horas, como el reloj de paletas: "5", "11" y "AM"
 function Reloj({ ahora }) {
   const h24 = ahora.getHours()
@@ -52,9 +72,7 @@ function Reloj({ ahora }) {
       title={fechaCompleta(ahora)}
       aria-label={`${hora}:${minutos} ${periodo}`}
     >
-      <span className="reloj-periodo" aria-hidden="true">
-        {periodo}
-      </span>
+      <SolLuna dia={periodo === 'AM'} />
       <Paleta valor={hora} ancho="una" />
       <Paleta valor={minutos} ancho="dos" />
     </time>
