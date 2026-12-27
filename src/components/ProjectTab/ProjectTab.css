@@ -848,21 +848,12 @@ button.fila-exp.carpeta:hover {
   white-space: nowrap;
 }
 
-/* ---------- tema claro: títulos y botones en rosa → morado, título con mayúscula inicial ---------- */
+/* ---------- tema claro: botones en rosa → morado, títulos con el color del proyecto y mayúscula inicial ---------- */
 :root[data-tema='claro'] .proyecto-tab {
   --rosa: #dd0674;
   --rosa-borde: #f8cce3;
   --rosa-fondo: #fdf2f8;
   --degradado-rosa: linear-gradient(90deg, #d90878, #7235cf);
-}
-/* el texto lleva el degradado; debajo queda el fondo que corta la línea del borde */
-:root[data-tema='claro'] .proyecto-tab .titulo-borde {
-  background-image: var(--degradado-rosa), linear-gradient(var(--bg), var(--bg));
-  background-origin: content-box, border-box;
-  background-clip: text, border-box;
-  -webkit-background-clip: text, border-box;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 :root[data-tema='claro'] .proyecto-tab .titulo-borde::first-letter {
   text-transform: uppercase;
@@ -892,7 +883,24 @@ button.fila-exp.carpeta:hover {
 :root[data-tema='claro'] .boton-area::after {
   border-color: var(--rosa);
 }
-:root[data-tema='claro'] .ptarea-mas {
-  background: var(--rosa);
+:root[data-tema='claro'] .proyecto-tab {
+  --proyecto: var(--azul);
+}
+:root[data-tema='claro'] .proyecto-tab[data-color='rojo'] {
+  --proyecto: var(--rojo);
+}
+:root[data-tema='claro'] .proyecto-tab .titulo-borde {
+  color: var(--proyecto);
+}
+/* botones (menos "Abrir área de trabajo", que queda rosa): color del proyecto */
+:root[data-tema='claro'] .proyecto-tab .ptarea-mas,
+:root[data-tema='claro'] .proyecto-tab .pguardar {
+  background: var(--proyecto);
+  color: #fff;
+}
+:root[data-tema='claro'] .proyecto-tab .fila-md:hover .md-ver,
+:root[data-tema='claro'] .proyecto-tab .md-ver:focus-visible {
+  border-color: var(--proyecto);
+  background: var(--proyecto);
   color: #fff;
 }

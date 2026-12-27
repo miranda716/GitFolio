@@ -287,7 +287,7 @@ function ReglasContexto({ archivos, onAbrirArchivo }) {
 // ---------- pestaña de proyecto ----------
 export default function ProjectTab({ proyecto: p, proyectos, pushes, tareas, onAbrirArchivo }) {
   return (
-    <article className="proyecto-tab">
+    <article className="proyecto-tab" data-color={p.color}>
       <header className="proyecto-cabecera">
         <div className="proyecto-texto">
           <div className="proyecto-titulo-fila">
