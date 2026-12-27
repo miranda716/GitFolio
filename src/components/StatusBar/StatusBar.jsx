@@ -39,7 +39,7 @@ function Paleta({ valor, ancho }) {
   )
 }
 
-// Sol (AM) o luna (PM): los rayos del sol giran despacio y las estrellitas de
+// Sol de 6:00 a 17:59 y luna de 18:00 a 5:59: los rayos del sol giran despacio y las estrellitas de
 // la luna titilan. Al cambiar de turno uno se desvanece y entra el otro.
 function SolLuna({ dia }) {
   return (
@@ -72,7 +72,7 @@ function Reloj({ ahora }) {
       title={fechaCompleta(ahora)}
       aria-label={`${hora}:${minutos} ${periodo}`}
     >
-      <SolLuna dia={periodo === 'AM'} />
+      <SolLuna dia={h24 >= 6 && h24 < 18} />
       <Paleta valor={hora} ancho="una" />
       <Paleta valor={minutos} ancho="dos" />
     </time>
