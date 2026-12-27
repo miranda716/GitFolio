@@ -31,6 +31,7 @@ export default function App() {
     <div className="app">
       <Rail tema={tema} onTema={alternarTema} />
       <Split
+        dividida={vista === '1x2'}
         izquierda={
           <Home abiertos={abiertas} onAbrirProyecto={abrir} />
         }
